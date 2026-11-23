@@ -202,7 +202,7 @@ A `200 OK` response confirms your DID is now published on the Base Registry and 
 
 <div class="notice--warning">
   <h4 class="no_toc">Note:</h4>
-  {{ did-toolbox-hint | markdownify }}
+  {{ did-upload-hint | markdownify }}
 </div>
 
 ## 3.4. Update an Existing DID Log
