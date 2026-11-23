@@ -200,6 +200,11 @@ A `200 OK` response confirms your DID is now published on the Base Registry and 
 
 {% endcapture %}
 
+<div class="notice--warning">
+  <h4 class="no_toc">Note:</h4>
+  {{ did-toolbox-hint | markdownify }}
+</div>
+
 ## 3.4. Update an Existing DID Log
 
 Use the `update` command to rotate keys or change the verification methods of an existing DID. The command appends a new version entry to the DID log and writes the updated log to stdout.
@@ -466,7 +471,7 @@ The request body contains:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `waitForPublication` | boolean | x | If you want to wait for the vqPS token or want to fetch it asynchronus. |
+| `waitForPublication` | boolean | x | If you want to wait for the vqPS token or want to fetch it asynchronous. |
 | `sub` | string | ✓ | Your verifier DID — the subject the vqPS is issued for |
 | `purpose_name` | localized map | ✓ | Human-readable name of the verification purpose, max 40 chars per locale |
 | `purpose_description` | localized map | ✓ | Human-readable description of the verification purpose, max 1000 chars per locale |
