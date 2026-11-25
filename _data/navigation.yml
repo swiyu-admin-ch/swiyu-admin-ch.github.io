@@ -18,7 +18,9 @@ main:
     url: /change-dossiers
   - title: "Threat Model"
     url: /threat-model
-
+  - title: "Glossary"
+    url: /swiyu_glossary
+    
 # Sidebarmenu is not shown anymore due to changes for better readabilty
 #cookbooks_sidebarmenu:
 #  - title: "Cookbooks"
