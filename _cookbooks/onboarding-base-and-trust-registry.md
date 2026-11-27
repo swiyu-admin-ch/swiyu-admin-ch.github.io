@@ -461,7 +461,8 @@ Prerequisites:
 <div class="notice--warning">
 The generic verifier can manage the vqPS independently. To do this, you need to provide the appropriate API credentials, but you do not need to follow the manual steps below.<br/>
 
-[For more information please see the generic verifier documentation.](https://github.com/swiyu-admin-ch/swiyu-verifier#environment-variables)</div>
+For more information please see the <a href="https://github.com/swiyu-admin-ch/swiyu-verifier#environment-variables">generic verifier documentation.</a></div>
+
 
 ## 8.1. Submit the vqPS
 
