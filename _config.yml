@@ -122,6 +122,7 @@ exclude:
   - _specifications/swiss-profile-portability.md
   - _change-dossiers/change-dossier-template
   - _specifications/_normative-standards
+  - _rag
   - vendor
   - .asset-cache
   - .bundle
