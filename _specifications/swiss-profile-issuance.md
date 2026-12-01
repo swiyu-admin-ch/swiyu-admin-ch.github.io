@@ -10,7 +10,7 @@ header:
 <div class="notice--info">
   Version: 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-11-17
+  Last edited: 2026-12-01
 </div>
 
 
@@ -67,7 +67,7 @@ Authorization Code Flow is **NOT SUPPORTED**.<br>
 ### 3.5. Pre-Authorized Code Flow
 (4) Token Request **MUST** use of Demonstrating Proof of Possession (DPoP)<br>
 Registering a DPoP key **MUST** come with a key attestation (with the same [security level](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#name-attack-potential-resistance) as allowed by the issuer for the holder binding key) in case where a hardware-bound credential is requested. <br>
-Transaction Code `tx_code` **MUST** be supported. The use of Transaction Code is **OPTIONAL**.<br>
+Transaction Code `tx_code` **MUST** be supported by the Wallet. The use of Transaction Code is **OPTIONAL**.<br>
 Wallets **MUST** support 6 digit tx_codes. Issuers **SHOULD** invalidate a credential offer after 5 failed retries.<br>
 
 ## 4. Credential Offer Endpoint
