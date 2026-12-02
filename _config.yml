@@ -33,7 +33,7 @@ breadcrumbs              : true #, false (default)
 words_per_minute         : 200
 enable_copy_code_button  : true #, false (default)
 copyright                : "Swiss Confederation" 
-copyright_url            : https://www.eid.admin.ch/en/rechtliches-e
+copyright_url            : https://swiyu.admin.ch/en/legal-documents
 comments:
   provider               : false #(default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "giscus", "custom"
 reCaptcha:
