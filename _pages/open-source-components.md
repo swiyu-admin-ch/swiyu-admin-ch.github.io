@@ -102,7 +102,7 @@ We developed different helpers to create and resolve DIDs. Creating DIDs involve
 | [Sandbox Android](https://github.com/swiyu-admin-ch/eidch-android-wallet#swiyu-sandbox-wallet) | 2.1 | [2.0](https://github.com/swiyu-admin-ch/eidch-android-wallet/releases) | | | <2.0 |
 | [Generic Issuer](https://github.com/swiyu-admin-ch/swiyu-issuer) | 5.2 | [5.1.1](https://github.com/swiyu-admin-ch/swiyu-issuer/releases/tag/5.1.1) | 4.2  | | <3.2 |
 | [Generic Verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/) | 5.2 | [5.1.1](https://github.com/swiyu-admin-ch/swiyu-verifier/releases/tag/5.1.1) | 4.2 |  | <3.2 |
-| [DID Toolbox](https://github.com/swiyu-admin-ch/didtoolbox-java) | 2.4 | 2.3 | <2.3 |  | <2.0 |
+| [DID Toolbox](https://github.com/swiyu-admin-ch/didtoolbox-java) | 2.4 | 2.3.1 | <2.3 |  | <2.0 |
 | [DID Resolver](https://github.com/swiyu-admin-ch/didresolver) | 2.12 | 2.11 | <2.11 |  | <2.7  |
 | [DID Resolver Kotlin/Android](https://github.com/swiyu-admin-ch/didresolver-kotlin-android) | 2.12 | 2.11 | <2.11 |  | <2.7 |
 | [DID Resolver Kotlin](https://github.com/swiyu-admin-ch/didresolver-kotlin) | 2.12 | 2.11 | <2.11 |  | <2.7 |
