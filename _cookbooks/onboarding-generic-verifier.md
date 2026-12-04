@@ -188,7 +188,7 @@ curl -X 'POST' 'http://localhost:8083/management/api/verifications' \
 
 > ⚠️ Please store the value of <code>"id"</code> field from the response above into shell variable <code>VERIFICATION_ID</code>, as it is required in the "Get the verification result" call.
 
-> 💡 The field <strong><code>trusted_authorities</code>:</strong> contains a list of DIDs from credential issuers whose credentials your verifier will accept. Replace the <code>${ISSUER_DID}</code> placeholder with the actual DID of your issuer. For quick testing with the Beta Credential Service (BCS), you can use: <code> did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1</code>. Then issue a credential using <a href="https://www.bcs.admin.ch/bcs-web/#/">Beta-ID</a> and verify it with your own verifier.
+> 💡 The field <strong><code>trusted_authorities</code>:</strong> contains a list of DIDs from credential issuers whose credentials your verifier will accept. Replace the BCS did<code>did:webvh:QmdPxnNc9MzGYZ6qc...</code> placeholder with the actual DID of your issuer. For quick testing with the Beta Credential Service (BCS), you can use the provided example call. Then issue a credential using <a href="https://www.bcs.admin.ch/bcs-web/#/">Beta-ID</a> and verify it with your own verifier.
 
 **Response**
 
