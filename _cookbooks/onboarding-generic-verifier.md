@@ -68,6 +68,8 @@ Preconditions:
 - The environment variables are set as described in the section above.
 - The metadata is provided in the `sample.compose.yml` file. It can be edited by changing `configs -> openid_client_metadata_sample -> content`. The named config verifier_metadata is defined with inline JSON content and is then mounted as /verifier_metadata.json inside the container.
 
+Please note that the `sample.compose.yml` is intended to be used for testing with the [swiyu Sandbox Wallet](https://github.com/swiyu-admin-ch/eidch-android-wallet#swiyu-sandbox-wallet) app. If you want to use it with the swiyu app instead, you need to remove the `DEEPLINK_SCHEMA` variable, which otherwise overrides the deep link schema; without it, the verifier falls back to the default `swiyu-verify`.
+
 To run it, use for example Docker Compose:
 
 ```bash
