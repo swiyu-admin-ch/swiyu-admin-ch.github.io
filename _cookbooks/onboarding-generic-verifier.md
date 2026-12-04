@@ -32,6 +32,7 @@ The swiyu Generic Verifier is a web server implementing the technical standards 
 > - Registered yourself on the API self-service Portal
 > - Generated signing keys e.g. using the `didtoolbox.jar`
 > - Generated a DID which is registered on the identifier registry
+> - Verifier is trusted in swiyu Service Portal -> Follow the steps in [Create Proof of Possession for initial DID](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/) and [Create the Proof of PossessionPermalink](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#5-create-proof-of-possession-for-initial-did). The swiyu Profile and Business Partner ID combination must be marked as "Verified" in swiyu Service Portal.
 >
 > The required steps are also more thoroughly explained in the [Base- and Trust Registry Cookbook](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/)
 
@@ -43,19 +44,37 @@ The metadata information will be provided to the holder on a dedicated endpoint 
 
 | Name                          | Description                                                                                                                                                                                                                                                                                                     | Example                                                                                                                                                          |
 |-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `EXTERNAL_URL`                | This will be used to build the correct verification_deeplink. You must provide the /oid4vp endpoints there, which must use https-protocol otherwise the wallet will refuse to connect.                                                                                                                          |                                                                                                                                                                  |
+| `EXTERNAL_URL`                | This will be used to build the correct verification_deeplink. You must provide the /oid4vp endpoints there, which must use https-protocol otherwise the wallet will refuse to connect.                                                                                                                          | https://yourorganisation.com/yourverifier                                                                                                                        |
 | `VERIFIER_DID`                | DID you created during the [onboarding](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#3-create-your-first-did)                                                                                                                                 | did:webvh:mySCID12345213:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:00000000-0000-0000-0000-000000000000             |
 | `DID_VERIFICATION_METHOD`     | Verification method, which can be taken from the did DID log response. The Verification Method must match the selected SIGNING_KEY! [onboarding process](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#32-generate-the-did-log) method             | did:webvh:mySCID12345213:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:00000000-0000-0000-0000-000000000000#assert-key-01 |
 | `SIGNING_KEY`                 | EC Private key, which can be taken from [onboarding process](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#32-generate-the-did-log) you can use any generated key but it must match the `DID_VERIFICATION_METHOD`                              |
 | `OPENID_CLIENT_METADATA_FILE` | Path to the OpenID client metadata file. An example can be found [here](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/verifier-application/src/main/resources/client_metadata.json) or in the [sample_compose](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/sample.compose.yml#L40). |
+| `SWIYU_TMS_AUTHORING_URL`     | Base URL of the TMS CBS Authoring API used for On-the-Fly vqPS (Verification Query Public Statement) registration. When absent, the vqPS registration flow is disabled and no vqPS will be injected. | https://trust-reg-api.trust-infra.swiyu.admin.ch |
+| `SWIYU_TMS_OAUTH_TOKEN_URL`   | OAuth2 token endpoint URL for obtaining a bearer token to authenticate against the TMS Authoring API. | https://keymanager-prd.api.admin.ch/keycloak/realms/APIGW/protocol/openid-connect |
+| `SWIYU_TMS_OAUTH_CLIENT_ID`   | `SWIYU_TRUST_REGISTRY_CUSTOMER_KEY` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
+| `SWIYU_TMS_OAUTH_CLIENT_SECRET` | `SWIYU_TRUST_REGISTRY_CUSTOMER_SECRET` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
+| `SWIYU_TMS_BOOTSTRAP_REFRESH_TOKEN` | `SWIYU_TRUST_REGISTRY_BOOTSTRAP_REFRESH_TOKEN` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
+
+> 💡 **Note:** `vqPS` stands for **Verification Query Public Statement**. If these variables are not set, the vqPS registration flow is disabled, and the wallet shows an "Unregistered Request" Warning, but the verification works.
 
 Please note that in the default configuration the verifier service is set up in a way to easily gain experience with the verification process, not intended for production use. For additional information on how to securely deploy the swiyu-verifier check out the [Deployment considerations](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/README.md#deployment-considerations) in the readme.
 
 The provided images can be used with arm based processors, but they are not optimized.
 
-The latest image is available here:
+## Get started
 
-- [swiyu-verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/pkgs/container/swiyu-verifier)
+Preconditions:
+
+- The environment variables are set as described in the section above.
+- The metadata is provided in the `sample.compose.yml` file. It can be edited by changing `configs -> openid_client_metadata_sample -> content`. The named config verifier_metadata is defined with inline JSON content and is then mounted as /verifier_metadata.json inside the container.
+
+To run it, use for example Docker Compose:
+
+```bash
+docker compose -f sample.compose.yml up
+```
+
+A swiyu Sandbox Wallet for testing can be found here: <https://github.com/swiyu-admin-ch/eidch-android-wallet#swiyu-sandbox-wallet>
 
 ## Creating a verification
 
@@ -74,13 +93,57 @@ The following request can be performed by using the [swagger endpoint](http://lo
 curl -X 'POST' 'http://localhost:8083/management/api/verifications' \
   -H "Content-Type: application/json" \
   -d '{
-  "accepted_issuer_dids": [
-     "did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1"
-  ],
   "jwt_secured_authorization_request": true,
-  "response_mode": "direct_post",
+  "response_mode": "direct_post.jwt",
+  "dcql_query": {
+    "credentials": [
+      {
+        "id": "age_check_dcql",
+        "format": "dc+sd-jwt",
+        "meta": {
+          "vct_values": [
+            "betaid-sdjwt",
+            "urn:ch.admin.fedpol.eid",
+            "urn:ch.admin.fedpol.betaid",
+            "urn:vct:ch.admin.bcs.betaid"
+          ]
+        },
+        "claims": [
+          {
+            "path": [
+              "age_over_18"
+            ]
+          }
+        ],
+        "require_cryptographic_holder_binding": true,
+        "trusted_authorities": [
+          {
+            "type": "did",
+            "values": [
+              "did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+'
+```
+
+
+### Request with vqPS (Verification Query Public Statement)
+
+The following example includes a `verification_purpose` with a unique `scope`. The `scope` should be changed to a unique value for your organisation and use case, but it can be reused for all requests with the same `dcql_query`.
+
+```bash
+curl -X 'POST' 'http://localhost:8083/management/api/verifications' \
+  -H "Content-Type: application/json" \
+  -d '{
+  "jwt_secured_authorization_request": true,
+  "response_mode": "direct_post.jwt",
   "verification_purpose": {
-    "scope": "ch.some.test.scope",
+    "scope": "ch.your.organisation.scope",
     "purpose_name": {
       "default": "Test"
     },
@@ -94,14 +157,29 @@ curl -X 'POST' 'http://localhost:8083/management/api/verifications' \
         "id": "age_check_dcql",
         "format": "dc+sd-jwt",
         "meta": {
-          "vct_values": ["betaid-sdjwt"]
+          "vct_values": [
+            "betaid-sdjwt",
+            "urn:ch.admin.fedpol.eid",
+            "urn:ch.admin.fedpol.betaid",
+            "urn:vct:ch.admin.bcs.betaid"
+          ]
         },
         "claims": [
           {
-            "path": ["age_over_18"]
+            "path": [
+              "age_over_18"
+            ]
           }
         ],
-        "require_cryptographic_holder_binding": true
+        "require_cryptographic_holder_binding": true,
+        "trusted_authorities": [
+          {
+            "type": "did",
+            "values": [
+              "did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1"
+            ]
+          }
+        ]
       }
     ]
   }
@@ -110,7 +188,7 @@ curl -X 'POST' 'http://localhost:8083/management/api/verifications' \
 
 > ⚠️ Please store the value of <code>"id"</code> field from the response above into shell variable <code>VERIFICATION_ID</code>, as it is required in the "Get the verification result" call.
 
-> 💡 The field <strong><code>accepted_issuer_dids</code>:</strong> contains a list of DIDs from credential issuers whose credentials your verifier will accept. Replace the <code>${ISSUER_DID}</code> placeholder with the actual DID of your issuer. For quick testing with the Beta Credential Service (BCS), you can use: <code> did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1</code>. Then issue a credential using <a href="https://www.bcs.admin.ch/bcs-web/#/">Beta-ID</a> and verify it with your own verifier.
+> 💡 The field <strong><code>trusted_authorities</code>:</strong> contains a list of DIDs from credential issuers whose credentials your verifier will accept. Replace the <code>${ISSUER_DID}</code> placeholder with the actual DID of your issuer. For quick testing with the Beta Credential Service (BCS), you can use: <code> did:webvh:QmdPxnNc9MzGYZ6qcHuvi8YpDVYWW7mmefnCTPcKapNEL5:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:5f8a3c95-1772-4ebf-ada0-c88bafb258e1</code>. Then issue a credential using <a href="https://www.bcs.admin.ch/bcs-web/#/">Beta-ID</a> and verify it with your own verifier.
 
 **Response**
 
