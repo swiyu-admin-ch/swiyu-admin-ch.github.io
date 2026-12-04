@@ -1,5 +1,5 @@
 ---
-title: Getting Started as Verifier in the swiyu Ecosystem
+title: swiyu Generic Verifier - Introduction and Overview
 toc: true
 toc_sticky: true
 excerpt: Relevant information for Verifiers who want to use the generic components
