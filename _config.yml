@@ -106,6 +106,9 @@ footer:
     - label: "Community"
       icon: "fab fa-fw fa-github"
       url: https://github.com/swiyu-admin-ch/community
+    - label: "Support"
+      icon: "fab fa-fw fa-github"
+      url: /swiyu-support-wizard
     - label: "Archive"
       url: /archive/
 
@@ -214,8 +217,8 @@ collections:
     output: true
     permalink: /:collection/:path/
     order:
-      - getting-started-issuer.md
-      - getting-started-verifier.md
+      - introduction-generic-issuer.md
+      - introductin-generic-verifier.md
       - onboarding-base-and-trust-registry.md
       - onboarding-generic-verifier.md
       - onboarding-generic-issuer.md
