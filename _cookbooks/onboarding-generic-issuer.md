@@ -70,7 +70,7 @@ Once the service is deployed you can create your first verifiable credential (VC
 
 ## Creating a verifiable credential
 
-> 💡 For a detailed understanding of the issuance process please consult the [Issuance Process](issuance.md) or
+> 💡 For a detailed understanding of the issuance process please consult the [Issuance Process](https://github.com/swiyu-admin-ch/swiyu-issuer/blob/main/issuance.md) or
 > the [documentation](https://github.com/swiyu-admin-ch/swiyu-issuer/blob/main/docs/Architecture_generic_issuer.pdf).
 
 Below you find an example with the interactions needed with the issuer to issue a verifiable credential. The
@@ -122,7 +122,7 @@ With the response:
 >  ⚠️ It's recommended to store the value of `"statusRegistryUrl"` response field, as it is needed in later steps and will
 > be referenced as `$STATUS_REGISTRY_URL`.
 
-More details about the status list creation can be found [here](issuance.md#create-status-list-entry).
+More details about the status list creation can be found [here](https://github.com/swiyu-admin-ch/swiyu-issuer/blob/main/issuance.md#create-status-list-entry).
 
 ### 2. Create an initial vc offer
 
