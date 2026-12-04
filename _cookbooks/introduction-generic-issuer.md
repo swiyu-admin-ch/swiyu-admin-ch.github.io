@@ -1,5 +1,5 @@
 ---
-title: Getting Started as an Issuer in the swiyu Ecosystem
+title: swiyu Generic Issuer - Introduction and Overview 
 toc: true
 toc_sticky: true
 excerpt: Find relevant information for Issuers who want to use the generic components
