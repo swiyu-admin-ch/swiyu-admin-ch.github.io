@@ -1,0 +1,12 @@
+[codespell]
+# Not checked:
+#   _archive, _posts                       published as they were, not edited anymore
+#   _specifications/_normative-standards   copies of external standards
+#   _rag, _data/ui-text.yml                German, French and Italian text
+#   assets, context7.json                  images and generated files
+skip = ./.git,./_site,./vendor,./.bundle,./.jekyll-cache,./Gemfile.lock,./_archive,./_posts,./_specifications/_normative-standards,./_rag,./_data/ui-text.yml,./assets,./context7.json
+# rouge             the syntax highlighter configured in _config.yml
+# transferrable     accepted spelling
+# re-use            accepted spelling
+# authentification  part of a section heading, changing it would change its anchor
+ignore-words-list = rouge,transferrable,re-use,authentification

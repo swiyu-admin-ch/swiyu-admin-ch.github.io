@@ -1,0 +1,79 @@
+name: Site checks
+run-name: Site checks for ${{ github.ref_name }}
+
+# Builds the website the same way GitHub Pages does and checks the result,
+# so that broken links and typos are found before they are published.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Cancel superseded runs on the same branch or pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the jobs only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  build-and-links:
+    name: Build site and check internal links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      # --baseurl "" keeps the links identical to the published website,
+      # also when the workflow runs in a fork.
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl ""
+        env:
+          JEKYLL_ENV: production
+
+      - name: Install html-proofer
+        run: gem install html-proofer -v 5.2.3 --no-document
+
+      # Only internal links, anchors and images are checked. External links
+      # are left out on purpose: they fail for reasons outside of this
+      # repository and would make the check unreliable.
+      #
+      # Ignored files:
+      #   _site/_*     duplicates of the collection pages
+      #   archive      old versions of the specifications, kept as they are
+      #   404.html     the skip link of the theme has no target on this page
+      # Ignored URLs:
+      #   /swiyu_glossary, /swiyu-support-wizard   published from other repositories
+      #   /categories/                             category page does not exist yet
+      - name: Check internal links and images
+        run: >
+          htmlproofer ./_site
+          --disable-external
+          --allow-missing-href
+          --no-enforce-https
+          --ignore-files '/^\.\/_site\/_/,/^\.\/_site\/archive\//,/^\.\/_site\/404\.html$/'
+          --ignore-urls '/^\/swiyu_glossary/,/^\/swiyu-support-wizard/,/^\/categories\//'
+
+  spelling:
+    name: Check spelling
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The configuration (skipped folders, accepted words) is in .codespellrc
+      - name: Run codespell
+        run: pipx run codespell==2.4.3
