@@ -21,7 +21,7 @@ main:
   - title: "Glossary"
     url: /swiyu_glossary
     
-# Sidebarmenu is not shown anymore due to changes for better readabilty
+# Sidebarmenu is not shown anymore due to changes for better readability
 #cookbooks_sidebarmenu:
 #  - title: "Cookbooks"
 #    url: /cookbooks/

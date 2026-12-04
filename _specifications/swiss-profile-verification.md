@@ -142,7 +142,7 @@ The usage of encryption **MUST** be enforced.
 
 The returned JSON Object of the Response URI is changed in following way
 
-- Usage of `redirect_uri` remains **OPTIONAL**. When `redirect_uri` is used, a `response_code` **MUST** be used to mitigate session fixation attacks. For this Verifiers add the URL paramter `response_code` to the `redirect_uri`. The `response_code` is similar to a nonce as it **MUST** be fresh and cryptographic random. After receiving the redirected wallet the verifier **MUST** validate that the generated and received URL parameter `response_code` are equal.
+- Usage of `redirect_uri` remains **OPTIONAL**. When `redirect_uri` is used, a `response_code` **MUST** be used to mitigate session fixation attacks. For this Verifiers add the URL parameter `response_code` to the `redirect_uri`. The `response_code` is similar to a nonce as it **MUST** be fresh and cryptographic random. After receiving the redirected wallet the verifier **MUST** validate that the generated and received URL parameter `response_code` are equal.
 
 ```
 {

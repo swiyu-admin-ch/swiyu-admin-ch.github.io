@@ -101,7 +101,7 @@ Authorization server **MUST NOT** return authorization_details<br>
 Issuers **SHOULD** indicate the wallet to reattempt entering a correct tx_code using the `error` code in the Token Response `invalid_tx_code` instead of `invalid_grant`.
 
 ## 7. Nonce Endpoint
-It is **RECOMMENDED** that the nonce is a a self contained nonce, which the issuer can decern to be not valid without registering every nonce which has been requested from this public endpoint.<br>
+It is **RECOMMENDED** that the nonce is a self contained nonce, which the issuer can discern to be not valid without registering every nonce which has been requested from this public endpoint.<br>
 A self-contained nonce refers to a single-use string or number that carries all necessary information for its validation within itself, eliminating the need for storing possible valid nonces which have not been used.
 
 ### 7.2. Nonce Response

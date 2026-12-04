@@ -361,7 +361,7 @@ Display Metadata extension is **NOT SUPPORTED**.
 
 ## 8. Claim Metadata
 
-Claim metadata is **NOT SUPORTED**.
+Claim metadata is **NOT SUPPORTED**.
 
 ## 9. Security Considerations
 

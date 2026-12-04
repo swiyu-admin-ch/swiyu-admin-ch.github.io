@@ -251,7 +251,7 @@ curl -X PUT \
 # 4. Start trust onboarding process in swiyu portal
 After uploading your DID log ([step 3.3.](#33-upload-the-did-log)), you can now start your trust onboarding process in the [swiyu Service Portal](https://portal.trust-infra.swiyu-int.admin.ch) via the "Start profile verification" button. Please follow the on screen directions until you need to provide the proof of possession.
 
-[![Buisness partner detail view with "Start profile verification" button](../../assets/images/cookbook_start_trust_onboarding.png)](../../assets/images/cookbook_start_trust_onboarding.png)
+[![Business partner detail view with "Start profile verification" button](../../assets/images/cookbook_start_trust_onboarding.png)](../../assets/images/cookbook_start_trust_onboarding.png)
 
 
 # 5. Create Proof of Possession for initial DID
