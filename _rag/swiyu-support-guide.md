@@ -1,6 +1,6 @@
 # swiyu Support for Organisations – Help Channels
 
-Last updated: 2026-12-01
+Last updated: 2026-12-04
 
 This guide lists the help channels for organisations using swiyu (issuers, verifiers and
 their IT service providers / integrators). Every section describes one help channel: what
@@ -173,8 +173,8 @@ infrastructure de confiance, registre de base, registre de confiance, DID, confi
 
 The cookbooks describe the onboarding process and the technical setup step by step.
 
-- [Cookbook Getting Started as Issuer](https://swiyu-admin-ch.github.io/cookbooks/getting-started-issuer/)
-- [Cookbook Getting Started as Verifier](https://swiyu-admin-ch.github.io/cookbooks/getting-started-verifier/)
+- [Cookbook swiyu Generic Issuer - Introduction and Overview](https://swiyu-admin-ch.github.io/cookbooks/introduction-generic-issuer/)
+- [Cookbook swiyu Generic Verifier - Introduction and Overview](https://swiyu-admin-ch.github.io/cookbooks/introduction-generic-verifier/)
 - [Cookbook Onboarding the swiyu Trust Infrastructure](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/)
 - [Cookbook Issuer Setup](https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-issuer/)
 - [Cookbook Verifier Setup](https://swiyu-admin-ch.github.io/cookbooks/onboarding-generic-verifier/)
