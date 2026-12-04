@@ -90,7 +90,7 @@ Note: A good reason to not require the Transparent verification Trust Mark would
 
 The swyiu Trust Registry may provide statements with a limited technical validity period (e.g., six months), indicated by the `exp` claim. Before a statement expires, the Trust Registry automatically renews it and makes the renewed statement available. Issuers and Verifiers are responsible for retrieving renewed statements ahead of the current statement's expiration.
 
-Note that: Automatic renewal of a trust statement can be terminated, in case an Issuer or Verifier is no longer elegible to receive this statement. 
+Note that: Automatic renewal of a trust statement can be terminated, in case an Issuer or Verifier is no longer eligible to receive this statement. 
 
 
 

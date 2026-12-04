@@ -63,34 +63,34 @@ From the above principles the following rules can be derived.
 
 | Artefact | Case | Action |
 |--- |--- |--- |
-|idTS | upon receival <br> when passing on | MUST verifiy <br> no verification needed |
-|piaTS | upon receival <br> when passing on | MUST verifiy <br> no verification needed |
+|idTS | upon receival <br> when passing on | MUST verify <br> no verification needed |
+|piaTS | upon receival <br> when passing on | MUST verify <br> no verification needed |
 
 **Generic Verifier (Relay)**
 
 | Artefact | Case | Action |
 |--- |--- |--- |
-|idTS | upon receival <br> when passing on | MUST verifiy <br> no verification needed |
-|vqPS | upon receival <br> when passing on | MUST verifiy <br> no verification needed |
-|pvaTS | upon receival <br> when passing on | MUST verifiy <br> no verification needed |
+|idTS | upon receival <br> when passing on | MUST verify <br> no verification needed |
+|vqPS | upon receival <br> when passing on | MUST verify <br> no verification needed |
+|pvaTS | upon receival <br> when passing on | MUST verify <br> no verification needed |
 
 **Generic Verifier (Consumer)**
 
 | Artefact | Case | Action |
 |--- |--- |--- |
-|idTS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
-|piaTS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
-|piTLS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
-|ncTLS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
+|idTS | upon each use (during verification of VC with protected VCT) | MUST verify |
+|piaTS | upon each use (during verification of VC with protected VCT) | MUST verify |
+|piTLS | upon each use (during verification of VC with protected VCT) | MUST verify |
+|ncTLS | upon each use (during verification of VC with protected VCT) | MUST verify |
 
 **Holder/Wallet (Consumer)**
 
 | Artefact | Case | Action |
 |--- |--- |--- |
-|idTS | upon receival | MUST verifiy |
-|vqPS | upon receival (during verification) | MUST verifiy |
-|pvaTS | upon receival (during verification of VC with protected claim) | MUST verifiy |
-|piaTS | upon receival (during issuance of VC with protected VCT) | MUST verifiy |
+|idTS | upon receival | MUST verify |
+|vqPS | upon receival (during verification) | MUST verify |
+|pvaTS | upon receival (during verification of VC with protected claim) | MUST verify |
+|piaTS | upon receival (during issuance of VC with protected VCT) | MUST verify |
 |piTLS |	upon each use |	MUST verify |
 | ncTLS |	upon each use |	MUST verify |
 
@@ -98,9 +98,9 @@ From the above principles the following rules can be derived.
 
 | Artefact | Case | Action |
 |--- |--- |--- |
-|idTS | upon receival | MUST verifiy |
-|piaTS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
-|piTLS | upon each use (during verification of VC with protected VCT) | MUST verifiy |
+|idTS | upon receival | MUST verify |
+|piaTS | upon each use (during verification of VC with protected VCT) | MUST verify |
+|piTLS | upon each use (during verification of VC with protected VCT) | MUST verify |
 
 
 ## Code Examples

@@ -19,7 +19,7 @@ The structure of the documentation website covers the following topics:
 
 ## Sandbox
 
-All documentation is related to the Sandbox environment and is not complete. The content reflects the current state of implementation and will evolve in the future to fullfil the requirements of the swiyu Trust Infrastructure. As soon as we'll have different versions e.g. for Sandbox and the productive environment, the versions will be marked. Please note that operation and support of the Sandbox environment are run on a best effort basis.
+All documentation is related to the Sandbox environment and is not complete. The content reflects the current state of implementation and will evolve in the future to fulfil the requirements of the swiyu Trust Infrastructure. As soon as we'll have different versions e.g. for Sandbox and the productive environment, the versions will be marked. Please note that operation and support of the Sandbox environment are run on a best effort basis.
 
 ## Basic repository structure 
 

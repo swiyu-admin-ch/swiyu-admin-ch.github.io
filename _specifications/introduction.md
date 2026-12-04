@@ -136,7 +136,7 @@ The following diagram shows an overview of the various versioned entities in the
 
 # Key Words
 
-Key words for thie swiss profiles expand on [RFC 2119 "Key words for use in RFCs to Indicate Requirement Levels"](https://datatracker.ietf.org/doc/html/rfc2119). They are to be interpreted as such when, and only when, they appear **bold** and CAPITALIZED.
+Key words for the swiss profiles expand on [RFC 2119 "Key words for use in RFCs to Indicate Requirement Levels"](https://datatracker.ietf.org/doc/html/rfc2119). They are to be interpreted as such when, and only when, they appear **bold** and CAPITALIZED.
 
 | **MUST** |   This word, or the terms "**REQUIRED**" or "**SHALL**", mean that the definition is an absolute requirement of the specification. |
 | **MUST NOT** |  This phrase, or the phrase "**SHALL NOT**", mean that the definition is an absolute prohibition of the specification. |
