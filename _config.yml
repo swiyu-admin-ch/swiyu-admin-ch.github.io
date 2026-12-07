@@ -117,10 +117,6 @@ include:
   - .htaccess
   - .well-known
   - _pages
-  - _cookbooks
-  - _specifications
-  - _change-dossiers
-  - _archive
 exclude:
   - _specifications/swiss-profile-portability.md
   - _change-dossiers/change-dossier-template
