@@ -214,7 +214,7 @@ collections:
     permalink: /:collection/:path/
     order:
       - introduction-generic-issuer.md
-      - introductin-generic-verifier.md
+      - introduction-generic-verifier.md
       - onboarding-base-and-trust-registry.md
       - onboarding-generic-verifier.md
       - onboarding-generic-issuer.md

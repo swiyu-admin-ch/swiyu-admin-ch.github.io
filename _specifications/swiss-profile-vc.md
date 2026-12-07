@@ -63,7 +63,7 @@ In addition to the already specified claims the JWT Claims Set **MUST** contain:
 - `exp`: **REQUIRED**. As generally defined in [RFC7519](https://www.ietf.org/archive/id/draft-ietf-oauth-status-list-14.html#RFC7519). The `exp` (expiration time) **MUST** be set and can be any time in the future.
 
 The JWT header of the Status List Token **MUST** contain: 
-- `kid`: **REQUIRED**. Must be an absolute `kid` as specified in [Swiss Profile Anchor](../swiss-profile-anchor/#JWTValidationwithcryptographickeysfromDIDs).
+- `kid`: **REQUIRED**. Must be an absolute `kid` as specified in [Swiss Profile Anchor](../swiss-profile-anchor/#jwt-validation-with-cryptographic-keys-from-dids).
 
 The Status List Token **MUST** be signed by the same entity as the Referenced Token inside the SD-JWT VC but can use a different key.<br>
 
@@ -114,7 +114,7 @@ X.509 Certificate Extended Key Usage Extension is **NOT SUPPORTED**.
 ## 11. Security Considerations
 
 11.3. Key Resolution and Trust Management<br>
-As specified above, the Status List Token **MUST** be signed by the same entity as the Referenced Token inside the SD-JWT VC. Issuers **MAY** use a different key for the signature. See [Swiss Profile Anchor](/specifications/swiss-profile-anchor/#JWTValidationwithcryptographickeysfromDIDs) for more detail.<br>
+As specified above, the Status List Token **MUST** be signed by the same entity as the Referenced Token inside the SD-JWT VC. Issuers **MAY** use a different key for the signature. See [Swiss Profile Anchor](/specifications/swiss-profile-anchor/#jwt-validation-with-cryptographic-keys-from-dids) for more detail.<br>
 
 ## 12. Privacy Considerations
 
@@ -142,7 +142,7 @@ Additional checks to the content of the Status List Token are performed:
 | Claim |	Requirement Type |	Validation Logic |
 |-----|-----|-----|
 | `kid` (Key Identifier) |	Initial Upload |	**MUST** match a Decentralized Identifier (DID) currently authorized and assigned to the submitting swiyu business partner. |
-| `kid` (Key Identifier) | Subsequent Updates |	**MUST** be identical to the iss value of the previously recorded version of the Status List. See [Swiss Profile Anchor](/specifications/swiss-profile-anchor/#JWTValidationwithcryptographickeysfromDIDs). |
+| `kid` (Key Identifier) | Subsequent Updates |	**MUST** be identical to the iss value of the previously recorded version of the Status List. See [Swiss Profile Anchor](/specifications/swiss-profile-anchor/#jwt-validation-with-cryptographic-keys-from-dids). |
 | `iat` (Issued At) |	Freshness Check |	**MUST** be greater than T - 24 hours (where T represents the current system time). Documents older than 24 hours cannot be uploaded. |
 | `exp` (Expiration) |	Validity Window |	**MUST** be present and **MUST** be greater than the current system time (T). |
 
@@ -201,7 +201,7 @@ JWS JSON Serialization is **NOT SUPPORTED**.
 As specified in [chapter 3.1](https://www.ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-13.html#name-media-type) of the SD-JWT-VC standard, the media type **MUST** be `application/dc+sd-jwt`.
 
 ### Validation of aud claim in Key Binding JWT
-The wallet **MUST** verify that the client_id belongs to the verifier to prevent identity fraud attacks. This **SHOULD** be done by checking that the client_id refers to the same entity that signed the JWT Secured Authorization Requests (JAR) as outlined in [Swiss Profile Anchor](../swiss-profile-anchor/#JWTValidationwithcryptographickeysfromDIDs).<br> 
+The wallet **MUST** verify that the client_id belongs to the verifier to prevent identity fraud attacks. This **SHOULD** be done by checking that the client_id refers to the same entity that signed the JWT Secured Authorization Requests (JAR) as outlined in [Swiss Profile Anchor](../swiss-profile-anchor/#jwt-validation-with-cryptographic-keys-from-dids).<br> 
 Only after a successful verification **SHOULD** the wallet include this client_id into the aud claim of the Key Binding JWT. <br>
 
 The verifier **MUST** ensure that the Key Binding JWT received during a presentation is intended for this verifier by checking the aud claim specified by the wallet.<br>
@@ -379,7 +379,7 @@ Wallets **SHOULD** prefer methods for retrieving VCT Metadata that do not leak i
 
 Wallets **MUST** support the following methods to visualise credential on their display in the order of support priority
 
-1. Overlays Capture Architecture (OCA) in [Visualisation of Verifiable Credential with OCA](/oca-v1-0/)
+1. Overlays Capture Architecture (OCA) in [Visualisation of Verifiable Credential with OCA](../oca-v1-0/)
 2. Credential Issuer Metadata in [OID4VCI](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#name-credential-issuer-metadata)
 
 
