@@ -79,7 +79,7 @@ The following Overlays are defined, in addition to those specified in the core O
 
 ### Data Source Mapping Overlay
 
-The core OCA specification captures an abstracted data structure in their Capture Base. A client with an complete understanding of the semantic could then implicitely link the Capture Base to their data source.
+The core OCA specification captures an abstracted data structure in their Capture Base. A client with a complete understanding of the semantic could then implicitly link the Capture Base to their data source.
 
 Currently this is not the case with verifiable credentials and also why an additional Overlay is necessary to link the Capture Base to the actual VC data source. This also allows attributes to be structured into clusters (see [Clustering of attributes](#clustering-of-attributes)) with a flat data source, or vice versa.
 
@@ -844,7 +844,7 @@ function calculateCesrDigest(payload):
 ```
 
 
-1. Prepare the Capture Base and fill the `digest` attribute with the diggest dummy defined by [CESR](https://weboftrust.github.io/ietf-cesr/draft-ssmith-cesr.html#section-4.2) (44 '#' for the SHA-256 digest).
+1. Prepare the Capture Base and fill the `digest` attribute with the digest dummy defined by [CESR](https://weboftrust.github.io/ietf-cesr/draft-ssmith-cesr.html#section-4.2) (44 '#' for the SHA-256 digest).
     ```json
     {
         "type":"spec/capture_base/1.0",

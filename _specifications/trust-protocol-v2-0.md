@@ -96,7 +96,7 @@ To allow the Wallet to mark the trust relationship to the Issuer with the [Verif
 
 - The Issuer **MUST** provide his [Identity Trust Statement](#identity-trust-statement-idts) in the issuer metadata, as described in [Statement provisioning](#issuer-metadata).
   
-An additonal trust statement must be provided if the Issuer offers credentials which are part of the [Protected Issuance Trust List Statement](#protected-issuance-trust-list-statement-pitls). To allow the Wallet to mark the trust relationship to the Issuer with the [Governed use case authorization Trust Marker](#governed-use-case-authorization-trust-marker-gucatm) the following needs to be provided by the Issuer:
+An additional trust statement must be provided if the Issuer offers credentials which are part of the [Protected Issuance Trust List Statement](#protected-issuance-trust-list-statement-pitls). To allow the Wallet to mark the trust relationship to the Issuer with the [Governed use case authorization Trust Marker](#governed-use-case-authorization-trust-marker-gucatm) the following needs to be provided by the Issuer:
 - The Issuer **MUST** provide, for each protected VC Type to be issued, the [Protected Issuance Authorization Trust Statement](#protected-issuance-authorization-trust-statement-piats) in the issuer metadata, as described in [Statement provisioning](#issuer-metadata).
 
 #### Wallet view
@@ -261,7 +261,7 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>page</td>
                 <td>Query</td>
                 <td>0</td>
-                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrive.</td>
+                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrieve.</td>
             </tr>
             <tr>
                 <td>size</td>
@@ -330,7 +330,7 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>page</td>
                 <td>Query</td>
                 <td>0</td>
-                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrive.</td>
+                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrieve.</td>
             </tr>
             <tr>
                 <td>size</td> 
@@ -399,7 +399,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>page</td>
                 <td>Query</td>
                 <td>0</td>
-                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrive.</td>
+                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrieve.</td>
             </tr>
             <tr>
                 <td>size</td> 
@@ -469,7 +469,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>page</td>
                 <td>Query</td>
                 <td>0</td>
-                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrive.</td>
+                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrieve.</td>
             </tr>
             <tr>
                 <td>size</td> 
@@ -532,7 +532,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>page</td>
                 <td>Query</td>
                 <td>0</td>
-                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrive.</td>
+                <td><b>MUST</b> be an integer. The zero-based page index (0..N) to retrieve.</td>
             </tr>
             <tr>
                 <td>size</td> 

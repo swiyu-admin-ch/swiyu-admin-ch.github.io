@@ -149,7 +149,7 @@ iso-18013-5://<sha256-of-encoded-session-transcript>
 ```
 The device **SHOULD** make sure that this origin is contained in the request. The device **MUST** follow all steps described in [https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#appendix-A](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#appendix-A) i.e. the device and the reader **SHALL** verify the origin.
 
-If the device encounters an origin not contained in expected_origins it **MUST** abbort. 
+If the device encounters an origin not contained in expected_origins it **MUST** abort. 
 
 If the reader encounters an audience in the key-binding JWT of the presentation which does not match the current origin it **MUST** reject the presentation.
 
