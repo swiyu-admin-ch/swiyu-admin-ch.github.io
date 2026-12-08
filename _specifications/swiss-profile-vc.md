@@ -10,7 +10,7 @@ header:
 <div class="notice--info">
   Version 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-06-22
+  Last edited: 2026-12-08
 </div>
 
 # Introduction
@@ -19,9 +19,9 @@ This profile concerns itself with how a **Verifiable Credential (VC)** in the sw
 
 ## Cryptography
 To decrease complexity, initially the cryptographic options are limited to following algorithms.
-- JWS algorithm **MUST** use ES256.
+- JWS algorithm **MUST** use ES256 or Ed25519.
 - Hash function **MUST** be sha-256
-- Encryption **MUST** use ECDH-ES with P-256 Keys with A128GCM algorithm.
+- Encryption **MUST** use ECDH-ES with P-256 Keys with A256GCM algorithm.
 
 If using encryption is possible, it MUST be used.
 
@@ -69,6 +69,8 @@ The Status List Token **MUST** be signed by the same entity as the Referenced To
 
 Swiss Profile version indication with parameter `profile_version` in Status List Token JWT header is **REQUIRED**.<br>
 
+**Example with ECDSA**
+
 ```
 {
   // header
@@ -81,6 +83,22 @@ Swiss Profile version indication with parameter `profile_version` in Status List
   // payload
 }
 ```
+
+**Example with EdDSA**
+
+```
+{
+  // header
+  "typ": "statuslist+jwt",
+  "alg": "Ed25519",
+  "profile_version": "swiss-profile-vc:1.0.0"
+}
+.
+{
+  // payload
+}
+```
+
 
 ### 5.2. Status List Token in CWT Format
 Status List Token in CWT Format is **NOT SUPPORTED**.<br>
@@ -218,6 +236,8 @@ The below sub-sections rely on the numbering from the original reference specifi
 
 Swiss Profile version indication with parameter `profile_version` in SD-JWT-VC header is **REQUIRED**.<br>
 
+**Example with ECDSA**
+
 ```
 {
   // header
@@ -230,6 +250,22 @@ Swiss Profile version indication with parameter `profile_version` in SD-JWT-VC h
   // payload
 }
 ```
+
+**Example with EdDSA**
+
+```
+{
+  // header
+  "typ": "dc+sd-jwt",
+  "alg": "Ed25519",
+  "profile_version": "swiss-profile-vc:1.0.0" 
+}
+.
+{
+  // payload
+}
+```
+
 
 #### 3.2.2. JWT Claims Set
 ##### 3.2.2.2  Registered JWT Claims
