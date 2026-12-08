@@ -10,7 +10,7 @@ header:
 <div class="notice--info">
   Version 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-10-19
+  Last edited: 2026-12-08
 </div>
 
 
@@ -21,7 +21,7 @@ This profile concerns itself with how a public ecosystem actor can be identified
 ## Cryptography
 To decrease complexity, initially the cryptographic options are limited to following algorithms.
 
-- JWS algorithm **MUST** be ES256.
+- JWS algorithm **MUST** be ES256 or Ed25519.
 
 As per did:webvh:1.0 specification:
 
@@ -118,6 +118,8 @@ DID URL Dereferencing is **NOT SUPPORTED** by the swiyu DIDResolver.
 
 Swiss Profile version indication with property `profile_version` in every DID Document entry _body_ is **REQUIRED**.
 
+#### Example with ECDSA
+
 ```
 {
   "profile_version": "swiss-profile-anchor:1.0.0",
@@ -137,8 +139,31 @@ Swiss Profile version indication with property `profile_version` in every DID Do
   }],
   "authentication": ["did:example:123456789abcdefghi#key-20260101"]
 }
+```
+
+#### Example with EdDSA
 
 ```
+{
+  "profile_version": "swiss-profile-anchor:1.0.0",
+  "id": "did:example:123456789abcdefghi",
+  "verificationMethod": [{
+    "id": "did:example:123456789abcdefghi#key-20260101",
+    "type": "JsonWebKey",
+    "controller": "did:example:123456789abcdefghi",
+    "publicKeyJwk": {
+      "kid": "key-20260101",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "alg": "Ed25519",
+      "x": "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU"
+    }
+  }],
+  "authentication": ["did:example:123456789abcdefghi#key-20260101"]
+}
+```
+Regarding RFC-8037 (updated by RFC-9864)
+
 
 # did:webvh DID Method 
 
@@ -189,6 +214,13 @@ DID URL Path Resolution is **NOT SUPPORTED**.
 ### 3.10 WHOIS Resolution
 WHOIS resolution is **NOT SUPPORTED** by the Base Registry and the swiyu wallet.<br>
 Instead, use the mechanisms defined in the [Swiss Profile Trust](../swiss-profile-trust/) to validate trustworthiness of the DID.
+
+## Appendix
+### Data Integrity Proof
+
+eddsa-jcs-2022 from Data Integrity EdDSA Cryptosuites **MUST** be used. <br>
+VerificationMethod **MUST** be a did:key.
+
 
 ## JWT Validation with cryptographic keys from DIDs
 
