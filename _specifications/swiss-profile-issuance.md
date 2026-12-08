@@ -10,7 +10,7 @@ header:
 <div class="notice--info">
   Version: 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-12-01
+  Last edited: 2026-12-08
 </div>
 
 
@@ -293,6 +293,8 @@ Wallets **MUST** support key attestations.<br>
 
 Swiss Profile version indication with parameter `profile_version` in the key attestation JWT header is **REQUIRED**.
 
+#### Example with ECDSA
+
 ```
 {
   // header
@@ -306,6 +308,140 @@ Swiss Profile version indication with parameter `profile_version` in the key att
 }
 ```
 
+#### Example with EdDSA (todo)
+
+```
+{
+  // header
+  "typ":"key-attestation+jwt",
+  "alg":"Ed25519",
+  "profile_version": "swiss-profile-issuance:1.0.0"
+}
+.
+{
+  // payload
+}
+```
+
+The Key Attestation includes the following data and metadata.
+
+<table>
+  <tr>
+    <th>Header</th>
+    <td>
+       <table>
+            <tr>
+                <th><var>typ</var></th>
+                <td>MUST be <var>key-attestation+jwt</var></td>
+            </tr>
+            <tr>
+                <th><var>alg</var></th>
+                <td>MUST be <var>ES256</var> or <var>Ed25519</var>*</td>
+            </tr>
+            <tr>
+                <th><var>kid</var></th>
+                <td>MUST be an absolute fragment containing a DID of the key attestation service as described in swiss-profile-anchor</td>
+            </tr>
+       </table>
+       *Remark: EdDSA with <var>Ed25519</var> should be used if possible. Always use the defined signing algorithm in the definition. Use distinct key ids. Never try through all possible keys! 
+    </td>
+  </tr>
+  <tr>
+    <th>Payload</th>
+    <td>    
+      <table>
+            <tr>
+                <th><var>iss</var></th>
+                <td>DID of the key attestation service as described in swiss-profile-anchor</td>
+            </tr>
+            <tr>
+                <th><var>iat</var></th>
+                <td>MUST be the time at which the key attestation was issued</td>
+            </tr>
+            <tr>
+                <th><var>exp</var></th>
+                <td>MUST be time at which the key attestation and the key(s) it is attesting expire, which is issued time (iat) + 12 hours</td>
+            </tr>
+            <tr>
+                <th><var>attested_keys</var></th>
+                <td>MUST be the attested keys from the same key storage component using the syntax of JWK</td>
+            </tr>
+            <tr>
+                <th><var>key_storage</var></th>
+                <td>MUST be non-empty array with case sensitive strings that assert the attack potential resistance of the key storage component and its keys attested in the <var>attested_keys</var> parameter. If multiple values are provided, the wallet uses the first one that is usable according to the priority defined in the <var>key_storage</var> values table below.</td>
+            </tr>
+       </table> <br>
+        Attack Potential Resistance <var>key_storage</var> values are defined as follows: <br>
+       <table>
+            <tr>
+                <th>value</th>
+                <th>description </th>
+                <th>priority </th>
+            </tr>
+            <tr>
+                <th><var>iso_18045_high</var></th>
+                <td>Key storage is is resistant to attack with attack potential "High", equivalent to VAN.5 according to ISO 18045. This is the case if Strongbox/Secure enclave is used.</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <th><var>iso_18045_enhanced-basic</var></th>
+                <td>Key storage is resistant to attack with attack potential "Enhanced-Basic", equivalent to VAN.3 according to ISO 18045. This is the case if TEE is used.</td>
+                <td>2</td>
+            </tr>
+       </table>
+  </td>
+  </tr>  
+</table>
+      
+#### Example with ECDSA
+
+```
+{
+  "typ": "key-attestation+jwt",
+  "alg": "ES256"
+  "kid": "did:webvh:example.com#key-1"
+}
+.
+{
+  "iat": 1785312000,
+  "exp": 1785355200,
+  "key_storage": ["iso_18045_high"],
+  "attested_keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "TCAER19Zvu3OHF4j4W4vfSVoHIP1ILilDls7vCeGemc",
+      "y": "ZxjiWWbZMQGHVWKVQ4hbSIirsVfuecCE6t4jT9F2HZQ"
+    }
+  ]
+}
+```
+
+#### Example with EdDSA
+
+```
+{
+  "typ": "key-attestation+jwt",
+  "alg": "Ed25519"
+  "kid": "did:webvh:example.com#key-1"
+}
+.
+{
+  "iat": 1785312000,
+  "exp": 1785355200,
+  "key_storage": ["iso_18045_high"],
+  "attested_keys": [
+    {
+      "kty": "OKP",
+	  "alg": "Ed25519" 
+      "crv": "Ed25519",
+      "x": "TCAER19Zvu3OHF4j4W4vfSVoHIP1ILilDls7vCeGemc"
+    }
+  ]
+}
+```
+Regarding RFC-8037 (updated by 9864)
+
 # OAuth 2.0 Demonstrating Proof of Possession (DPoP) - RFC 9449
 ## 4. DPoP Proof JWTs
 ### 4.2. DPoP Proof JWT Syntax
@@ -315,7 +451,7 @@ Swiss Profile version indication with parameter `profile_version` in DPoP JWT he
 {
   // header
   "typ":"dpop+jwt",
-  "alg":"ES256",
+  "alg":"ES256", // ord "Ed25519"
   "profile_version": "swiss-profile-issuance:1.0.0"
 }
 .
@@ -350,10 +486,12 @@ When the one of the credentials offered by the issuer require a key attestation 
 In further requests using the same key, the wallet **SHOULD NOT** include the key attestation in the DPoP. The issuer **MUST** treat these additional key attestations as unknown parameters. This is to prevent to accidentally invalidating DPoPs and making refresh impossible should the key_attestation jwt date run out or the key attestation service perform a key rotation.<br>
 The key attestation is included in the JWT-Header of the DPoP as the claim `key_attestation`.
 
+#### Example DPoP with key attestation
+
 ```
 {
   "typ": "dpop+jwt",
-  "alg": "ES256",
+  "alg": "ES256", // or "Ed25519"
   "jwk": {
       "kty": "EC",
       "crv": "P-256",
@@ -370,7 +508,7 @@ The key attestation is included in the JWT-Header of the DPoP as the claim `key_
 }
 ```
 
-Example DPoP Access Token Request with key attestation:
+#### Example DPoP Access Token Request with key attestation
 
 ``` 
 POST /token HTTP/1.1
