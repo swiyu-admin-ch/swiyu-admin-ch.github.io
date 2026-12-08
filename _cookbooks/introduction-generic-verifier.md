@@ -49,7 +49,7 @@ The Generic Verifier is not operated centrally. Every organisation acting as a V
 - The federal verification application under Art. 9 BGEID – the swiyu Check App is a separate product.
 - Operation of the component – each organisation hosts, configures and operates its own instance.
 
-# Kex Features
+# Key Features
 
 - **Standards-based verification:** Presentations are verified over OID4VP in the SD-JWT VC format, following the [Swiss Profile Verification](https://swiyu-admin-ch.github.io/specifications/swiss-profile-verification/).
 - **Two separated interfaces:**A management interface for the Business Verifier Application and a public OID4VP interface for the wallet; the two services exchange no data directly.
