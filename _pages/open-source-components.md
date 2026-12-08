@@ -100,8 +100,8 @@ We developed different helpers to create and resolve DIDs. Creating DIDs involve
 | [Prod Android](https://github.com/swiyu-admin-ch/eidch-android-wallet) | 2.1 | 2.0 | | | <2.0 |
 | [Sandbox iOS](https://github.com/swiyu-admin-ch/eidch-ios-wallet#swiyu-sandbox-wallet) | 2.1 | [2.0](https://apps.apple.com/us/app/swiyu-sandbox-wallet/id6771296857) | | | <2.0 |
 | [Sandbox Android](https://github.com/swiyu-admin-ch/eidch-android-wallet#swiyu-sandbox-wallet) | 2.1 | [2.0](https://github.com/swiyu-admin-ch/eidch-android-wallet/releases) | | | <2.0 |
-| [Generic Issuer](https://github.com/swiyu-admin-ch/swiyu-issuer) | 5.2 | [5.1.2](https://github.com/swiyu-admin-ch/swiyu-issuer/releases/tag/5.1.2) | 4.2  | | <3.2 |
-| [Generic Verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/) | 5.2 | [5.1.1](https://github.com/swiyu-admin-ch/swiyu-verifier/releases/tag/5.1.1) | 4.2 |  | <3.2 |
+| [Generic Issuer](https://github.com/swiyu-admin-ch/swiyu-issuer) | 5.3 | [5.2.0](https://github.com/swiyu-admin-ch/swiyu-issuer/releases/tag/5.2.0) | 4.2  | | <3.2 |
+| [Generic Verifier](https://github.com/swiyu-admin-ch/swiyu-verifier/) | 5.3 | [5.2.0](https://github.com/swiyu-admin-ch/swiyu-verifier/releases/tag/5.2.0) | 4.2 |  | <3.2 |
 | [DID Toolbox](https://github.com/swiyu-admin-ch/didtoolbox-java) | 2.4 | 2.3.2 | <2.3 |  | <2.0 |
 | [DID Resolver](https://github.com/swiyu-admin-ch/didresolver) | 2.12 | 2.11 | <2.11 |  | <2.7  |
 | [DID Resolver Kotlin/Android](https://github.com/swiyu-admin-ch/didresolver-kotlin-android) | 2.12 | 2.11 | <2.11 |  | <2.7 |
@@ -112,7 +112,7 @@ We developed different helpers to create and resolve DIDs. Creating DIDs involve
 
 ### Onboarding
 
-The onboarding process for the swiyu Base- and Trust Registry and other use cases are documented in the [Cookbook](https://swiyu-admin-ch.github.io/cookbooks/) section. Advanced users will find more technical details in the different [repositories](https://github.com/orgs/swiyu-admin-ch/repositories). We integrate various technologies in the Swiss Trust Infrastructure. You can view the supported specifications and the integrated versions in the ["Swiss Profiles"](https://swiyu-admin-ch.github.io/specifications/introduction/).
+The onboarding process for the swiyu Base- and Trust Registry and other use cases are documented in the [Cookbook](https://swiyu-admin-ch.github.io/cookbooks/) section. Advanced users will find more technical details in the different [repositories](https://github.com/orgs/swiyu-admin-ch/repositories). We integrate various technologies in the swiyu Trust Infrastructure. You can view the supported specifications and the integrated versions in the ["Swiss Profiles"](https://swiyu-admin-ch.github.io/specifications/introduction/).
 
 ### Testing Tools
 
