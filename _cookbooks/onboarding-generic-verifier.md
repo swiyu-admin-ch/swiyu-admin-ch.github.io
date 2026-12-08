@@ -32,7 +32,8 @@ The swiyu Generic Verifier is a web server implementing the technical standards 
 > - Registered yourself on the API self-service Portal
 > - Generated signing keys e.g. using the `didtoolbox.jar`
 > - Generated a DID which is registered on the identifier registry
-> - Verifier is trusted in swiyu Service Portal -> Follow the steps in [Create Proof of Possession for initial DID](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/) and [Create the Proof of PossessionPermalink](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#5-create-proof-of-possession-for-initial-did). The swiyu Profile and Business Partner ID combination must be marked as "Verified" in swiyu Service Portal.
+> - Verifier is trusted in swiyu Service Portal -> Follow the steps in [Start trust onboarding process in swiyu portal](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#4-start-trust-onboarding-process-in-swiyu-portal) and [Create the Proof of Possession](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#5-create-proof-of-possession-for-initial-did). The swiyu Profile and Business Partner ID combination must be marked as "Verified" in swiyu Service Portal.
+> - Set the required environment variables in the next chapter. The following vqPS-related environment variables are optional, but it is recommended to configure them, as otherwise the wallet will display a warning: `SWIYU_TMS_AUTHORING_URL`, `SWIYU_TMS_OAUTH_TOKEN_URL`, `SWIYU_TMS_OAUTH_CLIENT_ID`, `SWIYU_TMS_OAUTH_CLIENT_SECRET` and `SWIYU_TMS_BOOTSTRAP_REFRESH_TOKEN`)
 >
 > The required steps are also more thoroughly explained in the [Base- and Trust Registry Cookbook](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/)
 
