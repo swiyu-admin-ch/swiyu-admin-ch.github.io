@@ -11,7 +11,7 @@ header:
 <div class="notice--info">
   Version 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-07-07
+  Last edited: 2026-08-12
 </div>
 
 
@@ -21,7 +21,7 @@ This profile concerns itself with how a wallet is **presenting VCs** to a relyin
 
 ## Cryptography
 To decrease complexity, initially the cryptographic options are limited to following algorithms.
-- JWS algorithm **MUST** be ES256.
+- JWS algorithm **MUST** be ES256 or Ed25519.
 - Encryption **MUST** use only ECDH-ES with P-256 Keys with A256GCM algorithm.
 - If using encryption is possible, it **MUST** be used.
 
@@ -60,11 +60,28 @@ For online verification only passing a request object by reference is supported.
 
 Swiss Profile version indication with parameter profile_version in JWT-Secured Authorization Request header is **REQUIRED**.
 
+**Example with ECDSA**
+
 ```
 {
   // header
   "typ":"oauth-authz-req+jwt",
   "alg":"ES256",
+  "profile_version": "swiss-profile-verification:1.0.0" 
+}
+.
+{
+  // payload
+}
+```
+
+**Example with EdDSA**
+
+```
+{
+  // header
+  "typ":"oauth-authz-req+jwt",
+  "alg":"Ed25519",
   "profile_version": "swiss-profile-verification:1.0.0" 
 }
 .
@@ -179,7 +196,7 @@ The vp_formats_supported of the static metadata is: <br>
 {
   "vp_formats_supported": {
     "dc+sd-jwt": {
-      "sd-jwt_alg_values": ["ES256", "EdDSA"]
+      "sd-jwt_alg_values": ["ES256", "Ed25519"]
 }
 ```
 
