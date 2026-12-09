@@ -33,7 +33,7 @@ The swiyu Generic Verifier is a web server implementing the technical standards 
 > - Generated signing keys e.g. using the `didtoolbox.jar`
 > - Generated a DID which is registered on the identifier registry
 > - Verifier is trusted in swiyu Service Portal -> Follow the steps in [Start trust onboarding process in swiyu portal](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#4-start-trust-onboarding-process-in-swiyu-portal) and [Create the Proof of Possession](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#5-create-proof-of-possession-for-initial-did). The swiyu Profile and Business Partner ID combination must be marked as "Verified" in swiyu Service Portal.
-> - Set the required environment variables in the next chapter. The following vqPS-related environment variables are optional, but it is recommended to configure them, as otherwise the wallet will display a warning: `SWIYU_TMS_AUTHORING_URL`, `SWIYU_TMS_OAUTH_TOKEN_URL`, `SWIYU_TMS_OAUTH_CLIENT_ID`, `SWIYU_TMS_OAUTH_CLIENT_SECRET` and `SWIYU_TMS_BOOTSTRAP_REFRESH_TOKEN`)
+> - Set the required environment variables in the next chapter. The following vqPS-related environment variables are optional, but it is recommended to configure them, as otherwise the wallet will display a warning: `SWIYU_TMS_AUTHORING_URL`, `SWIYU_TMS_OAUTH_TOKEN_URL`, `SWIYU_TMS_OAUTH_CLIENT_ID`, `SWIYU_TMS_OAUTH_CLIENT_SECRET` and `SWIYU_TMS_BOOTSTRAP_REFRESH_TOKEN`
 >
 > The required steps are also more thoroughly explained in the [Base- and Trust Registry Cookbook](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/)
 
@@ -51,7 +51,7 @@ The metadata information will be provided to the holder on a dedicated endpoint 
 | `SIGNING_KEY`                 | EC Private key, which can be taken from [onboarding process](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#32-generate-the-did-log) you can use any generated key but it must match the `DID_VERIFICATION_METHOD`                              |
 | `OPENID_CLIENT_METADATA_FILE` | Path to the OpenID client metadata file. An example can be found [here](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/verifier-application/src/main/resources/client_metadata.json) or in the [sample_compose](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/sample.compose.yml#L40). |
 | `SWIYU_TMS_AUTHORING_URL`     | Base URL of the TMS CBS Authoring API used for On-the-Fly vqPS (Verification Query Public Statement) registration. When absent, the vqPS registration flow is disabled and no vqPS will be injected. | https://trust-reg-api.trust-infra.swiyu.admin.ch |
-| `SWIYU_TMS_OAUTH_TOKEN_URL`   | OAuth2 token endpoint URL for obtaining a bearer token to authenticate against the TMS Authoring API. | https://keymanager-prd.api.admin.ch/keycloak/realms/APIGW/protocol/openid-connect |
+| `SWIYU_TMS_OAUTH_TOKEN_URL`   | OAuth2 token endpoint URL for obtaining a bearer token to authenticate against the TMS Authoring API. | https://keymanager-prd.api.admin.ch/keycloak/realms/APIGW/protocol/openid-connect/token |
 | `SWIYU_TMS_OAUTH_CLIENT_ID`   | `SWIYU_TRUST_REGISTRY_CUSTOMER_KEY` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
 | `SWIYU_TMS_OAUTH_CLIENT_SECRET` | `SWIYU_TRUST_REGISTRY_CUSTOMER_SECRET` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
 | `SWIYU_TMS_BOOTSTRAP_REFRESH_TOKEN` | `SWIYU_TRUST_REGISTRY_BOOTSTRAP_REFRESH_TOKEN` from [Trust Registry API](https://swiyu-admin-ch.github.io/cookbooks/onboarding-base-and-trust-registry/#23-save-your-tokens) | |
@@ -67,7 +67,7 @@ The provided images can be used with arm based processors, but they are not opti
 Preconditions:
 
 - The environment variables are set as described in the section above.
-- The metadata is provided in the `sample.compose.yml` file. It can be edited by changing `configs -> openid_client_metadata_sample -> content`. The named config verifier_metadata is defined with inline JSON content and is then mounted as /verifier_metadata.json inside the container.
+- The metadata is provided in the `sample.compose.yml` file. It can be edited by changing `configs -> openid_client_metadata_sample -> content`. The named config openid_client_metadata_sample is defined with inline JSON content and is then mounted as /openid_client_metadata_sample.json inside the container.
 
 Please note that the `sample.compose.yml` is intended to be used for testing with the [swiyu Sandbox Wallet](https://github.com/swiyu-admin-ch/eidch-android-wallet#swiyu-sandbox-wallet) app. If you want to use it with the swiyu app instead, you need to remove the `DEEPLINK_SCHEMA` variable, which otherwise overrides the deep link schema; without it, the verifier falls back to the default `swiyu-verify`.
 
@@ -201,7 +201,7 @@ The response contains a `"verification_deeplink"` field which points to the veri
 {
     "id": "4d7c91e9....",
     "request_nonce": "hqxN8V...",
-    "state": "SUCCESS",
+    "state": "PENDING",
     "verification_url": "http://localhost:8083/oid4vp/api/request-object/4d7c91e9....",
     "verification_deeplink": "swiyu-verify://?client_id=did%3Aexample%3A12345&request_uri=http%3A%2F%2F%24%7Bserver.host%7D%3A8083%2Foid4vp%2Fapi%2Frequest-object%2F4d7c91e9...."
 }
