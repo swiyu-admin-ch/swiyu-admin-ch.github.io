@@ -117,22 +117,42 @@ When performing the necessary validations the Wallet **MUST** perform all steps 
   </tr>
   <tr>
     <td>Verified Identity Trust Mark</td> 	
-    <td><ol><li>Make sure the issuer provides a valid Identity Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, matches the "sub" claim of the Identity Trust Statement.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Make sure the issuer provides a valid Identity Trust Statement in his issuer metadata.</li>
+        <li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, matches the "sub" claim of the Identity Trust Statement.</li>
+      </ol>
+    </td> 
   </tr>
   <tr>
     <td>Governed use case Trust Mark</td> 	
-    <td><ol><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure that the "vct" claim of the offered VC is listed in the "vct_values" of the Protected Issuance Trust List Statement.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li>
+        <li>Make sure that the "vct" claim of the offered VC is listed in the "vct_values" of the Protected Issuance Trust List Statement.</li>
+      </ol>
+    </td> 
   </tr>
   <tr>
     <td>Governed use case authorization Trust Mark</td> 	
-    <td><ol><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement.</li><li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the offered credential.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li>
+        <li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li>
+        <li>Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement.</li>
+        <li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the offered credential.</li>
+      </ol>
+    </td> 
   </tr>
   <tr>
     <td>Compliant actor Trust Mark</td> 	
-    <td><ol><li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li><li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li>
+        <li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li>
+      </ol>
+    </td> 
 </table>    
-
-
 
 
 The following diagram shows how the Wallet could resolve trust markers:
@@ -177,11 +197,22 @@ When performing the necessary validations the wallet **MUST** perform all steps 
   </tr>
   <tr>
     <td>Verified Identity Trust Mark</td> 	
-    <td><ol><li>Validate that the provided attestations do contain exactly one Identity Trust Statement.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Identity Trust Statement.</li></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td> 
+    <td>
+      <ol>
+        <li>Validate that the provided attestations do contain exactly one Identity Trust Statement.</li>
+        <li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Identity Trust Statement.</li>
+      </ol>
+      If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.
+    </td> 
   </tr>
   <tr>
     <td>Transparent verification Trust Mark</td> 	
-    <td><ol><li>Validate that the provided attestations contain exactly one Verification Query Public Statement.</li><li>Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5">OpenID4VP</a>.</li><li>Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Validate that the provided attestations contain exactly one Verification Query Public Statement.</li>
+        <li>Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5">OpenID4VP</a>.</li><li>Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim.</li>
+      </ol>
+    </td> 
   </tr>
   <tr>
     <td>Governed use case Trust Mark</td> 	
@@ -189,11 +220,29 @@ When performing the necessary validations the wallet **MUST** perform all steps 
   </tr>
   <tr>
     <td>Governed use case authorization Trust Mark</td> 	
-    <td><ol><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Identify each protected field in the presentation, as defined in "Protected Verification".</li><li>Protected fields <b>MUST</b> be matched against all claims which are send from the Wallet to the Verifier.</li><li>For each protected field the Wallet <b>MUST</b> adhere to the following process:<ol><li>Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement.</li></ol></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td> 
+    <td>
+      <ol>
+        <li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li>
+        <li>Identify each protected field in the presentation, as defined in "Protected Verification".</li>
+        <li>Protected fields <b>MUST</b> be matched against all claims which are send from the Wallet to the Verifier.</li>
+        <li>For each protected field the Wallet <b>MUST</b> adhere to the following process:
+          <ol>
+            <li>Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement.</li>
+            <li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement.</li>
+          </ol>
+      </ol>
+      If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.
+    </td> 
   </tr>
   <tr>
     <td>Compliant actor Trust Mark</td> 	
-    <td><ol><li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td>
+    <td>
+      <ol>
+        <li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li>
+        <li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li>
+      </ol>
+      If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.
+    </td>
   </tr>  
 </table>    
 
@@ -218,15 +267,33 @@ When performing the necessary validations the Verifier **MUST** process trust ma
   </tr>
   <tr>
     <td>Verified Identity Trust Mark</td> 	
-    <td><ol><li>Validate that a trust registry provides, through the process described in Retrieving Identity Trust Statements, an Identity Trust Statement for the Issuers identifier of the VC.</li></ol>Note: The process to resolve the VC Issuers identifier is defined in the <a href="swiyu-admin-ch.github.io/specifications/swiss-profile-vc/">Swiss Profile VC</a></td> 
+    <td>
+      <ol>
+        <li>Validate that a trust registry provides, through the process described in Retrieving Identity Trust Statements, an Identity Trust Statement for the Issuers identifier of the VC.</li>
+      </ol>
+      Note: The process to resolve the VC Issuers identifier is defined in the <a href="swiyu-admin-ch.github.io/specifications/swiss-profile-vc/">Swiss Profile VC</a>
+    </td> 
   </tr>
   <tr>
     <td>Governed use case Trust Mark</td> 	
-    <td><ol><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure that the "vct" claim of the VC is listed in the "vct_values" of the Protected Issuance Trust List Statement</li></ol></td> 
+    <td>
+      <ol>
+        <li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li>
+        <li>Make sure that the "vct" claim of the VC is listed in the "vct_values" of the Protected Issuance Trust List Statement</li>
+      </ol>
+    </td> 
   </tr>
   <tr>
     <td>Governed use case authorization Trust Mark</td> 	
-    <td><ol><li>Validate that the trust relationship is already marked with the Verified Identity Trust Mark.</li><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Fetch the Issuers Protected Issuance Authorization Trust Statement from the currently [active Trust Registry] via Retrieving Protected Issuance Authorization Trust Statements.</li><li>Validate that the "sub" claim of the Issuers Protected Issuance Authorization Trust Statement matches the "sub" claim of the Identity Trust Statement.</li><li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the VC.</li></ol></td> 
+    <td>
+      <ol>
+        <li>Validate that the trust relationship is already marked with the Verified Identity Trust Mark.</li>
+        <li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li>
+        <li>Fetch the Issuers Protected Issuance Authorization Trust Statement from the currently [active Trust Registry] via Retrieving Protected Issuance Authorization Trust Statements.</li>
+        <li>Validate that the "sub" claim of the Issuers Protected Issuance Authorization Trust Statement matches the "sub" claim of the Identity Trust Statement.</li>
+        <li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the VC.</li>
+      </ol>
+    </td> 
   </tr>
 </table>  
 
