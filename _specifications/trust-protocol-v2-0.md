@@ -110,13 +110,29 @@ The Wallet **MUST** make sure the received VCs VC Type matches the validated VC 
 The Wallet **SHOULD** mark the trust relationship to the Issuer with the following trust marks if the necessary validations are done.
 When performing the necessary validations the Wallet **MUST** perform all steps as in the table below.
 
+<table>
+  <tr>
+    <th>Trust Mark</th>
+    <th>Necessary Validations</th>
+  </tr>
+  <tr>
+    <td>Verified Identity Trust Mark</td> 	
+    <td><ol><li>Make sure the issuer provides a valid Identity Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, matches the "sub" claim of the Identity Trust Statement.</li></ol></td> 
+  </tr>
+  <tr>
+    <td>Governed use case Trust Mark</td> 	
+    <td><ol><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure that the "vct" claim of the offered VC is listed in the "vct_values" of the Protected Issuance Trust List Statement.</li></ol></td> 
+  </tr>
+  <tr>
+    <td>Governed use case authorization Trust Mark</td> 	
+    <td><ol><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement.</li><li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the offered credential.</li></ol></td> 
+  </tr>
+  <tr>
+    <td>Compliant actor Trust Mark</td> 	
+    <td><ol><li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li><li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li></ol></td> 
+</table>    
 
-| Trust Mark           | Necessary Validations   |
-|--------------------- |------------------- |
-| Verified Identity Trust Mark	| <ul><li>Make sure the issuer provides a valid Identity Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, matches the "sub" claim of the Identity Trust Statement.</li></ul> |
-| Governed use case Trust Mark	| - Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process. <br> - Make sure that the "vct" claim of the offered VC is listed in the "vct_values" of the Protected Issuance Trust List Statement. |
-| Governed use case authorization Trust Mark	| - Validate that the trust relationship is already marked with the Governed use case Trust Mark. <br> - Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process. <br> - Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata. <br> - Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement. <br> - Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the offered credential. |
-| Compliant actor Trust Mark	| - Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process. <br> - Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.|
+
 
 
 The following diagram shows how the Wallet could resolve trust markers:
@@ -154,13 +170,32 @@ The Wallet **SHOULD** mark the trust relationship to the Verifier with the follo
 
 When performing the necessary validations the wallet **MUST** perform all steps as in the table below.
 
-| Trust Mark              | Necessary Validations          |
-|---------------------------- |------------------------- |
-| Verified Identity Trust Mark	| 1. Validate that the provided attestations do contain exactly one Identity Trust Statement. <br> 2. Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Identity Trust Statement. <br> If the "client_id" contains the prefix "decentralized_identifier:" it **MUST** be removed before the comparison. |
-| Transparent verification Trust Mark	| 1. Validate that the provided attestations contain exactly one Verification Query Public Statement. <br> 2. Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of [OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5). <br> 3. Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim. |
-| Governed use case Trust Mark | 1. Identify at least one protected field in the presentation, as defined in Protected verification. |
-| Governed use case authorization Trust Mark	| 1. Validate that the trust relationship is already marked with the Governed use case Trust Mark. <br> 2. Identify each protected field in the presentation, as defined in Protected verification. <br> 3. Protected fields **MUST** be matched against all claims which are send from the Wallet to the Verifier. <br> 4. For each protected field the Wallet **MUST** adhere to the following process: <br> a. Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement. <br>  b. Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement. If the "client_id" contains the prefix "decentralized_identifier:" it **MUST** be removed before the comparison. |
-| Compliant actor Trust Mark | 1. Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process. <br> 2. Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.  If the "client_id" contains the prefix "decentralized_identifier:" it **MUST** be removed before the comparison. |
+<table>
+  <tr>
+    <th>Trust Mark</th>
+    <th>Necessary Validations</th>
+  </tr>
+  <tr>
+    <td>Verified Identity Trust Mark</td> 	
+    <td><ol><li>Validate that the provided attestations do contain exactly one Identity Trust Statement.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Identity Trust Statement.</li></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td> 
+  </tr>
+  <tr>
+    <td>Transparent verification Trust Mark</td> 	
+    <td><ol><li>Validate that the provided attestations contain exactly one Verification Query Public Statement.</li><li>Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5">OpenID4VP</a>.</li><li>Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim.</li></ol></td> 
+  </tr>
+  <tr>
+    <td>Governed use case Trust Mark</td> 	
+    <td><ol><li>Identify at least one protected field in the presentation, as defined in "Protected Verification".</li></ol></td>
+  </tr>
+  <tr>
+    <td>Governed use case authorization Trust Mark</td> 	
+    <td><ol><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Identify each protected field in the presentation, as defined in "Protected Verification".</li><li>Protected fields <b>MUST</b> be matched against all claims which are send from the Wallet to the Verifier.</li><li>For each protected field the Wallet <b>MUST</b> adhere to the following process:<ol><li>Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement.</li></ol></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td> 
+  </tr>
+  <tr>
+    <td>Compliant actor Trust Mark</td> 	
+    <td><ol><li>Act upon a Non-Compliance Trust List Statement which is valid at the time of the trust process.</li><li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li></ol>If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.</td>
+  </tr>  
+</table>    
 
 The following diagram shows how the Wallet could resolve trust markers:
 
@@ -176,11 +211,24 @@ The Verifier **SHOULD** mark the trust relationship to the Issuer with the follo
 
 When performing the necessary validations the Verifier **MUST** process trust marks for each presented VC and perform all steps as in the table below.
 
-| Trust Mark                 | Necessary Validations   |
-|----------------------------|-------------------------|
-| Verified Identity Trust Mark	| 1. Validate that a trust registry provides, through the process described in Retrieving Identity Trust Statements, an Identity Trust Statement for the Issuers identifier of the VC. Note: The process to resolve the VC Issuers identifier is defined in the [Swiss Profile VC](../swiss-profile-vc/). |
-| Governed use case Trust Mark	| 1. Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process. <br> 2. Make sure that the "vct" claim of the VC is listed in the "vct_values" of the Protected Issuance Trust List Statement |
-| Governed use case authorization Trust Mark	| 1. Validate that the trust relationship is already marked with the Verified Identity Trust Mark. <br> 2. Validate that the trust relationship is already marked with the Governed use case Trust Mark. <br> 3. Fetch the Issuers Protected Issuance Authorization Trust Statement from the currently [active trust registry] via Retrieving Protected Issuance Authorization Trust Statements. <br> 4. Validate that the "sub" claim of the Issuers Protected Issuance Authorization Trust Statement matches the "sub" claim of the Identity Trust Statement. <br> 5. Mmake sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the VC. |
+<table>
+  <tr>
+    <th>Trust Mark</th>
+    <th>Necessary Validations</th>
+  </tr>
+  <tr>
+    <td>Verified Identity Trust Mark</td> 	
+    <td><ol><li>Validate that a trust registry provides, through the process described in Retrieving Identity Trust Statements, an Identity Trust Statement for the Issuers identifier of the VC.</li></ol>Note: The process to resolve the VC Issuers identifier is defined in the <a href="swiyu-admin-ch.github.io/specifications/swiss-profile-vc/">Swiss Profile VC</a></td> 
+  </tr>
+  <tr>
+    <td>Governed use case Trust Mark</td> 	
+    <td><ol><li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li><li>Make sure that the "vct" claim of the VC is listed in the "vct_values" of the Protected Issuance Trust List Statement</li></ol></td> 
+  </tr>
+  <tr>
+    <td>Governed use case authorization Trust Mark</td> 	
+    <td><ol><li>Validate that the trust relationship is already marked with the Verified Identity Trust Mark.</li><li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li><li>Fetch the Issuers Protected Issuance Authorization Trust Statement from the currently [active Trust Registry] via Retrieving Protected Issuance Authorization Trust Statements.</li><li>Validate that the "sub" claim of the Issuers Protected Issuance Authorization Trust Statement matches the "sub" claim of the Identity Trust Statement.</li><li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the VC.</li></ol></td> 
+  </tr>
+</table>  
 
 The following diagram shows how the Wallet could resolve trust markers:
 
@@ -240,10 +288,10 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
         <b>MUST</b> support the following parameters: <br>
         <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td>
@@ -278,10 +326,10 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>identifier</td>
@@ -309,10 +357,10 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
          <b>MUST</b> support the following parameters:       <br>
         <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td> 
@@ -347,10 +395,10 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>jti</td>
@@ -377,10 +425,10 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
          <b>MUST</b> support the following parameters:       <br>
         <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td> 
@@ -416,10 +464,10 @@ Implementation Note: The client still needs to validate the statements and canno
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>jti</td>
@@ -437,10 +485,10 @@ Implementation Note: The client still needs to validate the statements and canno
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td>
@@ -473,10 +521,10 @@ Implementation Note: The client still needs to validate the statements and canno
          <b>MUST</b> support the following parameters:       <br>
         <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td> 
@@ -512,10 +560,10 @@ Implementation Note: The client still needs to validate the statements and canno
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>jti</td>
@@ -533,10 +581,10 @@ Implementation Note: The client still needs to validate the statements and canno
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>sub</td>
@@ -569,10 +617,10 @@ Implementation Note: The client still needs to validate the statements and canno
          <b>MUST</b> support the following parameters:       <br>
         <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>filterActive</td> 
@@ -602,10 +650,10 @@ Implementation Note: The client still needs to validate the statements and canno
         <b>MUST</b> support the following parameters: <br>
          <table>
             <tr>
-                <td>Name</td>
-                <td>Type</td>
-                <td>Default</td>
-                <td>Description</td>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
             </tr>
             <tr>
                 <td>jti</td>
