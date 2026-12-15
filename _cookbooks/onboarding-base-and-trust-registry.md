@@ -320,14 +320,14 @@ curl -X POST \
   "https://trust-reg-api.trust-infra.swiyu-int.admin.ch/api/v1/trust/trust-onboarding-submission/proof-of-possessions" \
   -H "Authorization: Bearer $SWIYU_TRUST_REGISTRY_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{\"proofOfPossessions\": [\"$POP_JWT\"]}'
+  -d "{\"proofOfPossessions\": [\"$POP_JWT\"]}"
 
 # Example
 curl -X POST \
   "https://trust-reg-api.trust-infra.swiyu-int.admin.ch/api/v1/trust/trust-onboarding-submission/proof-of-possessions" \
   -H "Authorization: Bearer $SWIYU_TRUST_REGISTRY_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"proofOfPossessions": ["eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."]}'
+  -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
 A `200 OK` response confirms your trust onboarding submission has been accepted and your DID is now registered in the Trust Registry.
@@ -414,14 +414,14 @@ curl -X POST \
   "https://trust-reg-api.trust-infra.swiyu-int.admin.ch/api/v1/trust/trust-add-dids-submissions/$TRUST_ADD_SUBMISSION_ID" \
   -H "Authorization: Bearer $SWIYU_TRUST_REGISTRY_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{\"proofOfPossessions\": [\"$POP_JWT_1\", \"$POP_JWT_2\"]}'
+  -d "{\"proofOfPossessions\": [\"$POP_JWT_1\", \"$POP_JWT_2\"]}"
 
 # Example
 curl -X POST \
   "https://trust-reg-api.trust-infra.swiyu-int.admin.ch/api/v1/trust/trust-add-dids-submissions/b7f3a1c5-9e24-4d61-a8c0-2e5f7b3d1a9e" \
   -H "Authorization: Bearer $SWIYU_TRUST_REGISTRY_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"proofOfPossessions": ["eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...", "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."]}'
+  -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\", \"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
 A `200 OK` response confirms the new DID(s) have been added to the trust registry.
