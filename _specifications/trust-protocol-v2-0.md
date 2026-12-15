@@ -110,6 +110,8 @@ The Wallet **MUST** make sure the received VCs VC Type matches the validated VC 
 The Wallet **SHOULD** mark the trust relationship to the Issuer with the following trust marks if the necessary validations are done.
 When performing the necessary validations the Wallet **MUST** perform all steps as in the table below.
 
+
+
 <table>
   <tr>
     <th>Trust Mark</th>
@@ -192,6 +194,9 @@ The Wallet **SHOULD** mark the trust relationship to the Verifier with the follo
 
 When performing the necessary validations the wallet **MUST** perform all steps as in the table below.
 
+
+
+
 <table>
   <tr>
     <th>Trust Mark</th>
@@ -265,6 +270,8 @@ To process this flow the Verifier needs an Protected Issuance Trust List Stateme
 The Verifier **SHOULD** mark the trust relationship to the Issuer with the following trust marks if the necessary validations are done.
 
 When performing the necessary validations the Verifier **MUST** process trust marks for each presented VC and perform all steps as in the table below.
+
+
 
 <table>
   <tr>
@@ -351,6 +358,8 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
 
 #### Retrieving Identity Trust Statements 
 
+
+
 <table>
   <tr>
     <th>Path</th>
@@ -420,6 +429,7 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
 
 #### Retrieving Verification Query Public Statements
 
+
  <table>
   <tr>
     <th>Path</th>
@@ -487,6 +497,7 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
 </table> 
 
 #### Retrieving Protected Verification Authorization Trust Statements
+
 
 <table>
   <tr>
