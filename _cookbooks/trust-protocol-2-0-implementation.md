@@ -202,7 +202,7 @@ The following is a non-normative example of an abbreviated credential issuer met
   "response_uri": "https://bcs.admin.ch/bcs-web/verifier-agent/oid4vp/api/request-object/af86e2ae-74f0-4dd2-86f3-91dc4cfbe028/response-data",
   "client_id_scheme": "did",
   "response_type": "vp_token",
-  "scope": "BetaID_Credential",
+  "dcql_query": { "id": "myQuery", ... }
   "nonce": "0zC0cR7XjqX8aUMhy/rRSC/FrojAeW0b",
   "client_id": "did:tdw:QmPEZPhDFR4nEYSFK5bMnvECqdpf1tPTPJuWs9QrMjCumw:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:9a5559f0-b81c-4368-a170-e7b4ae424527",
   "verifier_info": [
@@ -212,7 +212,7 @@ The following is a non-normative example of an abbreviated credential issuer met
     } ,
      {
       "format": "jwt",
-      "data": "ey...IQ", //  vqPS
+      "data": "ey...IQ", //  vqPS - dcql_query of the vqPS must match dcql_query of the encapsulating request object to be valid
     } ,
      {
       "format": "jwt",
