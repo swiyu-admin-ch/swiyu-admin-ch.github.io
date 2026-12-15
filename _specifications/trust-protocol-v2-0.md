@@ -9,7 +9,7 @@ header:
 <div class="notice--info">
   Version 2.0 <br>
   Status: draft - content is under review and may still change <br>
-  Last edited: 2026-10-30
+  Last edited: 2026-12-15
 </div>
 
 
@@ -429,10 +429,36 @@ Implementation Note: The client still needs to validate the statements and canno
             </tr>
            </table> </td>
    </tr>        
+   <tr>
+    <td>/api/v2/protected-verification-authorization-trust-statement/latest</td> 
+    <td>GET</td> 
+    <td>This endpoint provides the verifier, or any interested actor, with information on the verification authorizations currently available to this actor. To achieve this, the endpoint
+        <b>MUST</b> return an array of serialized Protected Verification Authorization Trust Statements. <br>
+        <b>MUST</b> support the following parameters: <br>
+         <table>
+            <tr>
+                <td>Name</td>
+                <td>Type</td>
+                <td>Default</td>
+                <td>Description</td>
+            </tr>
+            <tr>
+                <td>sub</td>
+                <td>Query</td>
+                <td>No default</td>
+                <td>If provided, <b>MUST</b> be a string. The Trust Registry returns only statements where the sub claim matches exactly.</td>
+            </tr>
+            <tr>
+                <td>maxStatementsPerGroup</td>
+                <td>Query</td>
+                <td>1</td>
+                <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per authorized fields group.</td>
+            </tr>
+           </table> </td>
+   </tr>        
 </table> 
 
 #### Retrieving Protected Issuance Authorization Trust Statements  
-
 
 <table>
   <tr>
@@ -498,7 +524,34 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Issuance Authorization Trust Statement to return.</td>
             </tr>
            </table> </td>
-   </tr>        
+   </tr>
+   <tr>
+    <td>/api/v2/protected-issuance-authorization-trust-statement/latest</td> 
+    <td>GET</td> 
+    <td>This endpoint provides the issuer, or any interested actor, with information on the issuance authorizations currently available to this actor. To achieve this, the endpoint
+        <b>MUST</b> return an array of serialized Protected Issuance Authorization Trust Statements as content.  <br>
+        <b>MUST</b> support the following parameters: <br>
+         <table>
+            <tr>
+                <td>Name</td>
+                <td>Type</td>
+                <td>Default</td>
+                <td>Description</td>
+            </tr>
+            <tr>
+                <td>sub</td>
+                <td>Query</td>
+                <td>No default</td>
+                <td>If provided, <b>MUST</b> be a string. The Trust Registry returns only statements where the sub claim matches exactly.</td>
+            </tr>
+            <tr>
+                <td>maxStatementsPerGroup</td>
+                <td>Query</td>
+                <td>1</td>
+                <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per vct group.</td>
+            </tr>
+           </table> </td>
+   </tr>
 </table> 
 
 #### Retrieving Protected Issuance Trust List Statements
