@@ -155,6 +155,8 @@ When performing the necessary validations the Wallet **MUST** perform all steps 
 </table>    
 
 
+
+
 The following diagram shows how the Wallet could resolve trust markers:
 
 [![trust-relationship-holder-issuer](/assets/images/trust-relationship-holder-issuer.png)](/assets/images/trust-relationship-holder-issuer.png)
@@ -246,6 +248,10 @@ When performing the necessary validations the wallet **MUST** perform all steps 
   </tr>  
 </table>    
 
+
+
+
+
 The following diagram shows how the Wallet could resolve trust markers:
 
 [![trust-relationship-holder-verifier](/assets/images/trust-relationship-holder-verifier.png)](/assets/images/trust-relationship-holder-verifier.png)
@@ -296,6 +302,9 @@ When performing the necessary validations the Verifier **MUST** process trust ma
     </td> 
   </tr>
 </table>  
+
+
+
 
 The following diagram shows how the Wallet could resolve trust markers:
 
