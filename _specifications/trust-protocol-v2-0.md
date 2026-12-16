@@ -141,7 +141,8 @@ When performing the necessary validations the Wallet **MUST** perform all steps 
       <ol>
         <li>Validate that the trust relationship is already marked with the Governed use case Trust Mark.</li>
         <li>Act upon a Protected Issuance Trust List Statement which is valid at the time of the trust process.</li>
-        <li>Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata.</li><li>Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement.</li>
+        <li>Make sure the Issuer provides a valid Protected Issuance Authorization Trust Statement in his issuer metadata.</li>
+        <li>Validate that the DID, resolved from the "kid" header claim of the Issuers signed issuer metadata, is equal to the "sub" claim of the Protected Issuance Authorization Trust Statement.</li>
         <li>Make sure that the "can_issue.vct" claim of the Protected Issuance Authorization Trust Statement is equal to the VC Type of the offered credential.</li>
       </ol>
     </td> 
@@ -237,7 +238,7 @@ When performing the necessary validations the wallet **MUST** perform all steps 
           <ol>
             <li>Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement.</li>
             <li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement.</li>
-          </ol>
+          </ol></li>
       </ol>
       If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.
     </td> 
