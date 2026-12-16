@@ -155,6 +155,7 @@ When performing the necessary validations the Wallet **MUST** perform all steps 
         <li>Validate that the DID, resolved from the "kid" header claim of the issuers signed issuer metadata, is not listed in any Non-Compliant Actor Objects "actor" claim of the root "non_compliant_actors" claim.</li>
       </ol>
     </td> 
+  </tr>  
 </table>    
 
 
@@ -235,10 +236,10 @@ When performing the necessary validations the wallet **MUST** perform all steps 
         <li>Identify each protected field in the presentation, as defined in "Protected Verification".</li>
         <li>Protected fields <b>MUST</b> be matched against all claims which are send from the Wallet to the Verifier.</li>
         <li>For each protected field the Wallet <b>MUST</b> adhere to the following process:
-          <ol>
+          <ul>
             <li>Make sure the protected field is listed in the "authorized_fields" claim of a Protected Verification Authorization Trust Statement.</li>
             <li>Validate that the "client_id" claim of the Verifiers JWT-Secured Authorization Request matches the "sub" claim of the Protected Verification Authorization Trust Statement.</li>
-          </ol></li>
+          </ul></li>
       </ol>
       If the "client_id" contains the prefix "decentralized_identifier:" it <b>MUST</b> be removed before the comparison.
     </td> 
