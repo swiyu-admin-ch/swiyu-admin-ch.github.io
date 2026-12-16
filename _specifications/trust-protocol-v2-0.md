@@ -404,7 +404,8 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>20</td>
                 <td><b>MUST</b> be an integer. The requested size of the page to be returned. actual returned size may differ.</td>
             </tr>
-        </table> </td>
+        </table>
+    </td>
   </tr>
   <tr>    
     <td>/api/v2/identity-trust-statement/{identifier}</td>
@@ -424,7 +425,8 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>No default</td>
                 <td>URL encoded identifier of the actor in a format defined in the <a href="../swiss-profile-anchor/">Swiss Profile Anchor</a></td>
             </tr>
-           </table> </td>
+           </table> 
+    </td>
   </tr>         
 </table> 
 
@@ -474,7 +476,8 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>20</td>
                 <td><b>MUST</b> be an integer. The requested size of the page to be returned. Actual returned size may differ.</td>
             </tr>
-        </table> </td>
+        </table> 
+    </td>
   </tr>      
   <tr>
     <td>/api/v2/verification-query-public-statement/{jti}</td> 
@@ -566,7 +569,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Verification Authorization Trust Statement to return.</td>
             </tr>
-           </table> </td>
+         </table> 
+    </td>
    </tr>        
    <tr>
     <td>/api/v2/protected-verification-authorization-trust-statement/latest</td> 
@@ -593,7 +597,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>1</td>
                 <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per authorized fields group.</td>
             </tr>
-           </table> 
+         </table> 
     </td>
    </tr>        
 </table> 
@@ -643,7 +647,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>20</td>
                 <td><b>MUST</b> be an integer. The requested size of the page to be returned. Actual returned size may differ.</td>
             </tr>
-        </table> </td>
+        </table>
+    </td>
   </tr>    
   <tr>
     <td>/api/v2/protected-issuance-authorization-trust-statement/{jti}</td> 
@@ -663,7 +668,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Issuance Authorization Trust Statement to return.</td>
             </tr>
-           </table> 
+         </table> 
     </td>
    </tr>
    <tr>
@@ -691,7 +696,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>1</td>
                 <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per vct group.</td>
             </tr>
-           </table> 
+         </table> 
     </td>
    </tr>
 </table> 
@@ -756,7 +761,7 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Issuance Trust List Statement to return.</td>
             </tr>
-           </table> 
+         </table> 
     </td>
   </tr>         
   <tr>
