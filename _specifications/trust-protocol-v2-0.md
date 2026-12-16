@@ -217,7 +217,8 @@ When performing the necessary validations the wallet **MUST** perform all steps 
     <td>
       <ol>
         <li>Validate that the provided attestations contain exactly one Verification Query Public Statement.</li>
-        <li>Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5">OpenID4VP</a>.</li><li>Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim.</li>
+        <li>Validate that the presentation request contains a "scope" parameter, as defined in section 5.5 of <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.5">OpenID4VP</a>.</li>
+        <li>Validate that the "scope" claim of the Verification Query Public Statement is contained in the presentation request "scope" claim.</li>
       </ol>
     </td> 
   </tr>
@@ -492,7 +493,8 @@ A trust registry **MUST** provide the following HTTP REST endpoints:
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Verification Query Public Statement to return.</td>
             </tr>
-           </table> </td>
+           </table>
+    </td>
    </tr>        
 </table> 
 
@@ -542,7 +544,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>20</td>
                 <td><b>MUST</b> be an integer. The requested size of the page to be returned. Actual returned size may differ.</td>
             </tr>
-        </table> </td>
+        </table> 
+    </td>
   </tr>      
   <tr>
     <td>/api/v2/protected-verification-authorization-trust-statement/{jti}</td> 
@@ -589,7 +592,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>1</td>
                 <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per authorized fields group.</td>
             </tr>
-           </table> </td>
+           </table> 
+    </td>
    </tr>        
 </table> 
 
@@ -658,7 +662,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Issuance Authorization Trust Statement to return.</td>
             </tr>
-           </table> </td>
+           </table> 
+    </td>
    </tr>
    <tr>
     <td>/api/v2/protected-issuance-authorization-trust-statement/latest</td> 
@@ -685,7 +690,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>1</td>
                 <td>If provided, <b>MUST</b> be a positive integer greater than 0. The Trust Registry will return at most that many statements per vct group.</td>
             </tr>
-           </table> </td>
+           </table> 
+    </td>
    </tr>
 </table> 
 
@@ -728,7 +734,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>20</td>
                 <td><b>MUST</b> be an integer. The requested size of the page to be returned. Actual returned size may differ.</td>
             </tr>
-        </table> </td>
+        </table> 
+    </td>
   </tr>      
   <tr>
     <td>/api/v2/protected-issuance-trust-list-statement/{jti}</td> 
@@ -748,7 +755,8 @@ Implementation Note: The client still needs to validate the statements and canno
                 <td>No default</td>
                 <td><b>MUST</b> be a UUIDv4, see [RFC 9562], of the Protected Issuance Trust List Statement to return.</td>
             </tr>
-           </table> </td>
+           </table> 
+    </td>
   </tr>         
   <tr>
           <td>/api/v2/protected-issuance-trust-list	</td> 	
