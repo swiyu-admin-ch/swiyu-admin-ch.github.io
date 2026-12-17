@@ -2,7 +2,7 @@
 title: "Swiss Profile Issuance"
 toc: true
 toc_sticky: true
-excerpt: Specifications for OAuth 2.0 DPoP and OpenID4VCI
+excerpt: Specifications for OpenID4VCI and OAuth 2.0 DPoP
 header:
   teaser: ../assets/images/swiss-profile-issuance.jpg
 ---
@@ -10,7 +10,7 @@ header:
 <div class="notice--info">
   Version: 1.0 <br>
   Status: draft - technically complete, but might to be reformulated <br>
-  Last edited: 2026-12-08
+  Last edited: 2026-12-17
 </div>
 
 
@@ -20,7 +20,7 @@ This profile defines the capabilities required to issue **Verifiable Credentials
 
 ## Cryptography
 To decrease complexity, initially the cryptographic options are limited to following algorithms.
-- JWS algorithm **MUST** be ES256.
+- JWS algorithm **MUST** be ES256 or Ed25519.
 - Encryption **MUST** use only ECDH-ES with P-256 Keys with A256GCM algorithm.
 - If zipping is possible, Deflate (DEF) **MUST** be used.
 - If using encryption is possible, it **MUST** be used.
@@ -308,7 +308,7 @@ Swiss Profile version indication with parameter `profile_version` in the key att
 }
 ```
 
-#### Example with EdDSA (todo)
+#### Example with EdDSA
 
 ```
 {
@@ -398,7 +398,7 @@ The Key Attestation includes the following data and metadata.
 ```
 {
   "typ": "key-attestation+jwt",
-  "alg": "ES256"
+  "alg": "ES256",
   "kid": "did:webvh:example.com#key-1"
 }
 .
@@ -422,7 +422,7 @@ The Key Attestation includes the following data and metadata.
 ```
 {
   "typ": "key-attestation+jwt",
-  "alg": "Ed25519"
+  "alg": "Ed25519",
   "kid": "did:webvh:example.com#key-1"
 }
 .
@@ -451,7 +451,7 @@ Swiss Profile version indication with parameter `profile_version` in DPoP JWT he
 {
   // header
   "typ":"dpop+jwt",
-  "alg":"ES256", // ord "Ed25519"
+  "alg":"ES256", // or "Ed25519"
   "profile_version": "swiss-profile-issuance:1.0.0"
 }
 .
