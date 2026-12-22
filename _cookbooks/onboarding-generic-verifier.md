@@ -60,7 +60,7 @@ The metadata information will be provided to the holder on a dedicated endpoint 
 
 Please note that in the default configuration the verifier service is set up in a way to easily gain experience with the verification process, not intended for production use. For additional information on how to securely deploy the swiyu-verifier check out the [Deployment considerations](https://github.com/swiyu-admin-ch/swiyu-verifier/blob/main/README.md#deployment-considerations) in the readme.
 
-The provided images can be used with arm based processors, but they are not optimized.
+The provided images can be used with ARM based processors, but they are not optimized for ARM. To run them on ARM, either add `platform: linux/amd64` to the service definitions in `sample.compose.yml` or set `DOCKER_DEFAULT_PLATFORM=linux/amd64` when running Docker Compose, e.g. `DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose -f sample.compose.yml up`.
 
 ## Get started
 
@@ -225,7 +225,7 @@ We provide a [test application](https://github.com/swiyu-admin-ch/swiyu-generic-
 
 # Keep up to date
 
-As the Sandbox environment is constantly being developed, we recommend that you subscribe to our release announcements on [GitHub](https://github.com/orgs/swiyu-admin-ch/discussions/11?sort=new) or on the [technical documentation website](https://swiyu-admin-ch.github.io/release-announcements/) so that you stay informed about new versions. 
+As the Sandbox environment is constantly being developed, we recommend that you subscribe to our release announcements on [GitHub](https://github.com/orgs/swiyu-admin-ch/discussions/11?sort=new) or on the [technical documentation website](https://swiyu-admin-ch.github.io/) so that you stay informed about new versions. 
 
 # Your Feedback?
 
