@@ -129,7 +129,7 @@ curl -X GET \
   "content": [
     {
       "id": "18fa7c77-9dd1-4e20-a147-fb1bec146085",
-      "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085",
+      "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085",
       "status": "NOT_INITIALIZED"
     }
   ],
@@ -155,7 +155,7 @@ java -jar didtoolbox.jar create \
 
 # Example
 java -jar didtoolbox-2.3.0.jar create \
-  --identifier-registry-url "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085" \
+  --identifier-registry-url "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085" \
   > did.jsonl
 ```
 
@@ -231,8 +231,8 @@ java -jar didtoolbox.jar update \
 # Example (using the key files generated in step 3.2)
 java -jar didtoolbox-2.3.0.jar update \
   -d did.jsonl \
-  -a my-assert-key-01,.didtoolbox/assert-key-01.pub \
-  -t my-auth-key-01,.didtoolbox/auth-key-01.pub \
+  -a assert-key-01,.didtoolbox/assert-key-01.pub \
+  -t auth-key-01,.didtoolbox/auth-key-01.pub \
   -s .didtoolbox/id_ed25519 \
   -v .didtoolbox/id_ed25519.pub \
   > did-updated.jsonl
@@ -280,7 +280,7 @@ curl -X GET \
 # Example response
 [
   {
-    "did": "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085",
+    "did": "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085",
     "nonce": "99A2BF79-3575-4824-87A5-8F66E6E8C2C7"
   }
 ]
@@ -303,7 +303,7 @@ java -jar didtoolbox.jar create-pop \
 # Example
 java -jar didtoolbox-2.3.0.jar create-pop \
   -d did.jsonl \
-  -k "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085#assert-key-01" \
+  -k "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085#assert-key-01" \
   -s .didtoolbox/assert-key-01 \
   -n "99A2BF79-3575-4824-87A5-8F66E6E8C2C7"
 ```
@@ -330,7 +330,7 @@ curl -X POST \
   -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
-A `200 OK` response confirms your trust onboarding submission has been accepted and your DID is now registered in the Trust Registry.
+A `200 OK` response confirms that your proof of possession has been received. Check the `status` field in the response: your DID is only registered in the Trust Registry once the submission reaches `SUCCEEDED`.
 
 # 6. Adding Additional DIDs
 
@@ -350,7 +350,7 @@ curl -X POST \
 # Example response
 {
   "id": "a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
-  "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
+  "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
   "status": "NOT_INITIALIZED"
 }
 ```
@@ -360,6 +360,8 @@ Save the `id` as `IDENTIFIER_REGISTRY_ENTRY_ID_2` and `identifierRegistryUrl` as
 ## 6.2. Generate and Upload the DID Log
 
 Repeat [step 3.2.](#32-generate-the-did-log) and [step 3.3.](#33-upload-the-did-log) for the new identifier entry, using `IDENTIFIER_REGISTRY_URL_2` as the `--identifier-registry-url` argument and `IDENTIFIER_REGISTRY_ENTRY_ID_2` in the `PUT` request path. Store the resulting key files in a separate working directory (e.g. `did2/`) to keep them distinct from your first DID's keys.
+
+Save the new DID as `NEW_DID`. It is the `id` of the DID document contained in the new DID log.
 
 ## 6.3. Create the Trust Add DIDs Submission
 
@@ -424,7 +426,7 @@ curl -X POST \
   -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\", \"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
-A `200 OK` response confirms the new DID(s) have been added to the trust registry.
+A `200 OK` response confirms that the proofs of possession have been received. Check the `status` field in the response: the new DID(s) are only added to the trust registry once the submission reaches `SUCCEEDED`. You can retrieve the current status with a `GET` request to the same URL.
 
 # 7. Updating an existing DID
 
@@ -472,8 +474,8 @@ The request body contains:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `waitForPublication` | boolean | x | If you want to wait for the vqPS token or want to fetch it asynchronous. |
-| `sub` | string | ✓ | Your verifier DID — the subject the vqPS is issued for |
+| `waitForPublication` | boolean | ✓ | `true` to wait for the publication result in the response, `false` to return immediately and fetch the result later (see [step 8.2.](#82-check-submission-status)) |
+| `sub` | string | ✓ | Your verifier DID (`VERIFIER_DID`) — the subject the vqPS is issued for |
 | `purpose_name` | localized map | ✓ | Human-readable name of the verification purpose, max 40 chars per locale |
 | `purpose_description` | localized map | ✓ | Human-readable description of the verification purpose, max 1000 chars per locale |
 | `scope` | string | ✓ | OpenID4VP scope string identifying this verification query |
@@ -530,7 +532,7 @@ Save the `id` field as `VQPS_SUBMISSION_ID`.
 
 {% capture vqps-hint %}
 
-<p> ⚙️ The POST request waits synchronously for publication if  `waitForPublication` is set to `true`. If the Trust Registry does not confirm publication within the expected time frame, a <code>504 Gateway Timeout</code> is returned. In that case, use <a href="#82-check-submission-status">step 8.2.</a> to poll the submission status until it reaches <code>PUBLICATION_SUCCEEDED</code> or <code>PUBLICATION_FAILED</code>.</p>
+<p> ⚙️ The POST request waits synchronously for publication if  `waitForPublication` is set to `true`. If the Trust Registry does not confirm publication within the expected time frame, a <code>504 Gateway Timeout</code> is returned. In that case, find your submission and its <code>id</code> with <a href="#83-list-all-vqps-submissions">step 8.3.</a>, then use <a href="#82-check-submission-status">step 8.2.</a> to poll the submission status until it reaches <code>PUBLICATION_SUCCEEDED</code> or <code>PUBLICATION_FAILED</code>.</p>
 <p> ⚙️ Each unique verification query requires its own vqPS. If your verification purpose or the requested claims change, submit a new vqPS.</p>
 
 {% endcapture %}
@@ -542,7 +544,7 @@ Save the `id` field as `VQPS_SUBMISSION_ID`.
 
 ## 8.2. Check Submission Status
 
-If the initial POST request timed out, or if you need to inspect an existing submission, retrieve its current status by ID.
+If the initial POST request timed out, if you set `waitForPublication` to `false`, or if you need to inspect an existing submission, retrieve its current status by ID. If you do not have the ID, look it up with [step 8.3.](#83-list-all-vqps-submissions)
 
 ```sh
 # Parameter
@@ -629,9 +631,9 @@ Generated by `didtoolbox create` in [step 3.2.](#32-generate-the-did-log). All k
 | `DID_LOG_PATH` | Path to your local DID log file | `did.jsonl` (stdout redirect from `didtoolbox create`) |
 | `SIGNING_KEY_PEM` | Ed25519 private key used to sign DID log entries | `.didtoolbox/id_ed25519` |
 | `VERIFYING_KEY_PEM` | Ed25519 public key corresponding to the signing key | `.didtoolbox/id_ed25519.pub` |
-| `ASSERT_KEY_NAME` | Name you assign to the assertion verification method | Chosen by you (e.g. `my-assert-key-01`) |
+| `ASSERT_KEY_NAME` | Name you assign to the assertion verification method | Chosen by you (e.g. `assert-key-01`) |
 | `ASSERT_PUBLIC_KEY_PEM` | Public key PEM file for the assertion method | `.didtoolbox/assert-key-01.pub` |
-| `AUTH_KEY_NAME` | Name you assign to the authentication verification method | Chosen by you (e.g. `my-auth-key-01`) |
+| `AUTH_KEY_NAME` | Name you assign to the authentication verification method | Chosen by you (e.g. `auth-key-01`) |
 | `AUTH_PUBLIC_KEY_PEM` | Public key PEM file for the authentication method | `.didtoolbox/auth-key-01.pub` |
 
 ## 9.4. Proof of Possession
@@ -642,6 +644,9 @@ Generated by `didtoolbox create` in [step 3.2.](#32-generate-the-did-log). All k
 | `PRIVATE_KEY_PEM_FILE_PATH` | Private key corresponding to the chosen public key | In `.didtoolbox/` (e.g. `.didtoolbox/assert-key-01`) |
 | `NONCE` | Unique challenge string provided by the trust registry | Provided by the trust registry when initiating a trust submission |
 | `POP_JWT` | Signed JWT produced by `didtoolbox create-pop` | Output of [step 5](#5-create-proof-of-possession-for-initial-did) |
+| `NEW_DID` | The additional DID to add to the trust registry | The `id` of the DID document in the DID log generated in [step 6.2.](#62-generate-and-upload-the-did-log) |
+| `TRUST_ADD_SUBMISSION_ID` | UUID of the trust-add-dids submission | The `id` field in the POST `/trust-add-dids-submissions` response ([step 6.3.](#63-create-the-trust-add-dids-submission)) |
+| `NONCE_2` | Challenge string signed by all DIDs in a trust-add-dids submission | The `nonce` field in the POST `/trust-add-dids-submissions` response ([step 6.3.](#63-create-the-trust-add-dids-submission)) |
 
 ## 9.5. Verification Query Public Statement (vqPS)
 
