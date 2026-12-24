@@ -19,21 +19,21 @@ Please be advised that the current system and its operations are provided on a b
 </div>
 
 # 1. General Information & First Steps
-The [swiyu Service Portal](https://portal.trust-infra.swiyu-int.admin.ch) is our application for onboarding to the Base and Trust Registry. To start the onboarding go to this application and follow the instructions there. The service portal will guide you through the onboarding process. This cookbook will provide you with additional instructions where needed.
+The [swiyu Service Portal](https://portal.trust-infra.swiyu-int.admin.ch) is our application for onboarding to the Base and Trust Registry. To start the onboarding, go to this application and follow the instructions there. The service portal will guide you through the onboarding process. This cookbook will provide you with additional instructions where needed.
 
 When onboarding and using the swiyu Trust Infrastructure, please be aware of the following restrictions and entitlements:
 
 | Entity | Restrictions / Entitlements |
 |---|---|
-| Business Partner (BP) | max. 50 BPs per ePortal Account possible |
-| DIDs hosted on the BR | max. 100 DIDs per BP allowed (Note for each DID costs will be charged) |
-| Status lists | max. 200 status lists per BP allowed |
+| Business Partner (BP) | max. 50 BPs per ePortal account |
+| DIDs hosted on the Base Registry | max. 100 DIDs per BP (note: a fee is charged for each DID) |
+| Status lists | max. 200 status lists per BP |
 
-# 2. Subscribe to Swiyu Trust Infrastructure APIs
+# 2. Subscribe to swiyu Trust Infrastructure APIs
 
 Go to the API [self-service portal](https://selfservice.api.admin.ch/api-selfservice/apis) to subscribe to the swiyu Trust Infrastructure APIs.
 
-## 2.1. Select your Business Partner
+## 2.1. Select Your Business Partner
 
 If you are registered with multiple business partners, click the business partner ID in the top-right corner of the self-service portal to select the one you want to subscribe with.
 
@@ -110,11 +110,11 @@ Interactive API reference documentation is available for each of the three APIs:
 - [swiyucorebusiness_status API reference](/api-docs/status/)
 - [swiyucorebusiness_trust API reference](/api-docs/trust/)
 
-# 3. Create your first DID
+# 3. Create Your First DID
 
 Creating a DID involves fetching your provisioned DID space, generating the DID log locally with the DID Toolbox, and uploading it. DID spaces are provisioned for you during the swiyu onboarding process.
 
-## 3.1. Fetch your DID Spaces
+## 3.1. Fetch Your DID Spaces
 
 Call the **swiyucorebusiness_identifier** API to list the DID spaces provisioned for your business partner. Each entry represents a DID space on the Base Registry.
 
@@ -129,7 +129,7 @@ curl -X GET \
   "content": [
     {
       "id": "18fa7c77-9dd1-4e20-a147-fb1bec146085",
-      "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085",
+      "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085",
       "status": "NOT_INITIALIZED"
     }
   ],
@@ -155,7 +155,7 @@ java -jar didtoolbox.jar create \
 
 # Example
 java -jar didtoolbox-2.3.0.jar create \
-  --identifier-registry-url "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085" \
+  --identifier-registry-url "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/18fa7c77-9dd1-4e20-a147-fb1bec146085" \
   > did.jsonl
 ```
 
@@ -195,8 +195,8 @@ A `200 OK` response confirms your DID is now published on the Base Registry and 
 
 {% capture did-upload-hint %}
 
-<p> The Base Registry will reject uploads that exceed the size of 1MB.
-<p> The Base Registry will reject the upload of a DID Log if the URL from the DID to HTTPS transformation does not resolve to the assigned slot URL of the registry.
+<p> The Base Registry will reject uploads larger than 1 MB.</p>
+<p> The Base Registry will reject the upload of a DID Log if the HTTPS URL derived from the DID does not match the URL of your assigned DID space.</p>
 
 {% endcapture %}
 
@@ -231,14 +231,14 @@ java -jar didtoolbox.jar update \
 # Example (using the key files generated in step 3.2)
 java -jar didtoolbox-2.3.0.jar update \
   -d did.jsonl \
-  -a my-assert-key-01,.didtoolbox/assert-key-01.pub \
-  -t my-auth-key-01,.didtoolbox/auth-key-01.pub \
+  -a assert-key-01,.didtoolbox/assert-key-01.pub \
+  -t auth-key-01,.didtoolbox/auth-key-01.pub \
   -s .didtoolbox/id_ed25519 \
   -v .didtoolbox/id_ed25519.pub \
   > did-updated.jsonl
 ```
 
-Upload the updated log to the Base Registry using the same `PUT` endpoint as in [step 3.3.](#33-upload-the-did-log):
+Upload the updated log to the Base Registry using the same `PUT` endpoint as in [step 3.3](#33-upload-the-did-log):
 
 ```sh
 curl -X PUT \
@@ -248,18 +248,19 @@ curl -X PUT \
   --data-binary @did-updated.jsonl
 ```
 
-# 4. Start trust onboarding process in swiyu portal
-After uploading your DID log ([step 3.3.](#33-upload-the-did-log)), you can now start your trust onboarding process in the [swiyu Service Portal](https://portal.trust-infra.swiyu-int.admin.ch) via the "Start profile verification" button. Please follow the on screen directions until you need to provide the proof of possession.
+# 4. Start the Trust Onboarding Process in the swiyu Service Portal
+{: id="4-start-trust-onboarding-process-in-swiyu-portal"}
+Once you have uploaded your DID log ([step 3.3](#33-upload-the-did-log)), you can start your trust onboarding process in the [swiyu Service Portal](https://portal.trust-infra.swiyu-int.admin.ch) via the "Start profile verification" button. Please follow the on-screen instructions until you need to provide the proof of possession.
 
 [![Business partner detail view with "Start profile verification" button](../../assets/images/cookbook_start_trust_onboarding.png)](../../assets/images/cookbook_start_trust_onboarding.png)
 
 
-# 5. Create Proof of Possession for initial DID
-During that process you must prove to the trust registry that you control the private key corresponding to your DID's assertion method. A proof of possession (PoP) is a [JSON Web Token (JWT)](https://www.jwt.io/introduction#what-is-json-web-token) signed with a private key from your DID document. It can be created with the [DID Toolbox](https://github.com/swiyu-admin-ch/didtoolbox-java/releases/latest).
+# 5. Create Proof of Possession for Initial DID
+During the trust onboarding process, you must prove to the Trust Registry that you control the private key corresponding to your DID's assertion method. A proof of possession (PoP) is a [JSON Web Token (JWT)](https://www.jwt.io/introduction#what-is-json-web-token) signed with a private key from your DID document. It can be created with the [DID Toolbox](https://github.com/swiyu-admin-ch/didtoolbox-java/releases/latest).
 
 Prerequisites:
 
-* A valid DID log containing at least 1 public key.
+* A valid DID log containing at least one public key.
 * The corresponding private key for that public key.
 * A nonce — a unique challenge string provided by the Trust Registry.
 
@@ -280,7 +281,7 @@ curl -X GET \
 # Example response
 [
   {
-    "did": "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085",
+    "did": "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085",
     "nonce": "99A2BF79-3575-4824-87A5-8F66E6E8C2C7"
   }
 ]
@@ -303,7 +304,7 @@ java -jar didtoolbox.jar create-pop \
 # Example
 java -jar didtoolbox-2.3.0.jar create-pop \
   -d did.jsonl \
-  -k "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085#assert-key-01" \
+  -k "did:webvh:QmfNchmAvY4EJ7WrxaiWRyrspV9B8dSRzUgcs4CWUggiBD:identifier-reg.trust-infra.swiyu-int.admin.ch:api:v1:did:18fa7c77-9dd1-4e20-a147-fb1bec146085#assert-key-01" \
   -s .didtoolbox/assert-key-01 \
   -n "99A2BF79-3575-4824-87A5-8F66E6E8C2C7"
 ```
@@ -330,13 +331,14 @@ curl -X POST \
   -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
-A `200 OK` response confirms your trust onboarding submission has been accepted and your DID is now registered in the Trust Registry.
+A `200 OK` response confirms that your proof of possession has been received. Check the `status` field in the response: your DID is only registered in the Trust Registry once the submission reaches `SUCCEEDED`.
 
 # 6. Adding Additional DIDs
 
-Once your first DID is onboarded in the trust registry, you can register additional DIDs under the same business partner. Each new DID must be accompanied by a **trust-add-dids submission** containing proofs of possession from **both** your existing (permission) DID and every new DID being added.
+Once your first DID is onboarded in the Trust Registry, you can register additional DIDs under the same business partner. Each new DID must be accompanied by a **trust-add-dids submission** containing proofs of possession from **both** your existing (permission) DID and every new DID being added.
 
-## 6.1. Create a New Identifier Entry
+## 6.1. Create a New DID Space
+{: id="61-create-a-new-identifier-entry"}
 
 Request a new DID space for your business partner via the **swiyucorebusiness_identifier** API.
 
@@ -350,7 +352,7 @@ curl -X POST \
 # Example response
 {
   "id": "a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
-  "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
+  "identifierRegistryUrl": "https://identifier-reg.trust-infra.swiyu-int.admin.ch/api/v1/did/a3c9e12f-0451-4bde-bf7c-3a0f918db20e",
   "status": "NOT_INITIALIZED"
 }
 ```
@@ -359,11 +361,13 @@ Save the `id` as `IDENTIFIER_REGISTRY_ENTRY_ID_2` and `identifierRegistryUrl` as
 
 ## 6.2. Generate and Upload the DID Log
 
-Repeat [step 3.2.](#32-generate-the-did-log) and [step 3.3.](#33-upload-the-did-log) for the new identifier entry, using `IDENTIFIER_REGISTRY_URL_2` as the `--identifier-registry-url` argument and `IDENTIFIER_REGISTRY_ENTRY_ID_2` in the `PUT` request path. Store the resulting key files in a separate working directory (e.g. `did2/`) to keep them distinct from your first DID's keys.
+Repeat [step 3.2](#32-generate-the-did-log) and [step 3.3](#33-upload-the-did-log) for the new DID space, using `IDENTIFIER_REGISTRY_URL_2` as the `--identifier-registry-url` argument and `IDENTIFIER_REGISTRY_ENTRY_ID_2` in the `PUT` request path. Store the resulting key files in a separate working directory (e.g. `did2/`) to keep them distinct from your first DID's keys.
+
+Save the new DID as `NEW_DID`. It is the `id` of the DID document contained in the new DID log.
 
 ## 6.3. Create the Trust Add DIDs Submission
 
-Submit a request to add the new DID to the trust registry. Provide your existing **permission DID** (the DID already registered in the trust registry) and the list of new DID(s) to add. The response contains a shared `nonce` that must be signed by all DIDs involved.
+Submit a request to add the new DID to the Trust Registry. Provide your existing **permission DID** (the DID already registered in the Trust Registry) and the list of new DID(s) to add. The response contains a shared `nonce` that must be signed by all DIDs involved.
 
 ```sh
 # Parameter
@@ -424,11 +428,11 @@ curl -X POST \
   -d "{\"proofOfPossessions\": [\"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\", \"eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...\"]}"
 ```
 
-A `200 OK` response confirms the new DID(s) have been added to the trust registry.
+A `200 OK` response confirms that the proofs of possession have been received. Check the `status` field in the response: the new DID(s) are only added to the Trust Registry once the submission reaches `SUCCEEDED`. You can retrieve the current status with a `GET` request to the same URL.
 
-# 7. Updating an existing DID
+# 7. Updating an Existing DID
 
-To update an existing DID — for example to rotate keys — generate a new DID log using the `update` command of the DID Toolbox (see [step 3.4.](#34-update-an-existing-did-log)) and upload it to the Base Registry using the `PUT` endpoint. The new log replaces the existing one for that identifier entry.
+To update an existing DID — for example to rotate keys — generate a new DID log using the `update` command of the DID Toolbox (see [step 3.4](#34-update-an-existing-did-log)) and upload it to the Base Registry using the `PUT` endpoint. The new log replaces the existing one for that DID space.
 
 ```sh
 # Parameter
@@ -461,7 +465,7 @@ Prerequisites:
 <div class="notice--warning">
 The generic verifier can manage the vqPS independently. To do this, you need to provide the appropriate API credentials, but you do not need to follow the manual steps below.<br/>
 
-For more information please see the <a href="https://github.com/swiyu-admin-ch/swiyu-verifier#environment-variables">generic verifier documentation.</a></div>
+For more information, please see the <a href="https://github.com/swiyu-admin-ch/swiyu-verifier#environment-variables">generic verifier documentation</a>.</div>
 
 
 ## 8.1. Submit the vqPS
@@ -472,8 +476,8 @@ The request body contains:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `waitForPublication` | boolean | x | If you want to wait for the vqPS token or want to fetch it asynchronous. |
-| `sub` | string | ✓ | Your verifier DID — the subject the vqPS is issued for |
+| `waitForPublication` | boolean | ✓ | `true` to wait for the publication result in the response, `false` to return immediately and fetch the result later (see [step 8.2](#82-check-submission-status)) |
+| `sub` | string | ✓ | Your verifier DID (`VERIFIER_DID`) — the subject the vqPS is issued for |
 | `purpose_name` | localized map | ✓ | Human-readable name of the verification purpose, max 40 chars per locale |
 | `purpose_description` | localized map | ✓ | Human-readable description of the verification purpose, max 1000 chars per locale |
 | `scope` | string | ✓ | OpenID4VP scope string identifying this verification query |
@@ -530,7 +534,7 @@ Save the `id` field as `VQPS_SUBMISSION_ID`.
 
 {% capture vqps-hint %}
 
-<p> ⚙️ The POST request waits synchronously for publication if  `waitForPublication` is set to `true`. If the Trust Registry does not confirm publication within the expected time frame, a <code>504 Gateway Timeout</code> is returned. In that case, use <a href="#82-check-submission-status">step 8.2.</a> to poll the submission status until it reaches <code>PUBLICATION_SUCCEEDED</code> or <code>PUBLICATION_FAILED</code>.</p>
+<p> ⚙️ The POST request waits synchronously for publication if  `waitForPublication` is set to `true`. If the Trust Registry does not confirm publication within the expected time frame, a <code>504 Gateway Timeout</code> is returned. In that case, find your submission and its <code>id</code> with <a href="#83-list-all-vqps-submissions">step 8.3</a>, then use <a href="#82-check-submission-status">step 8.2</a> to poll the submission status until it reaches <code>PUBLICATION_SUCCEEDED</code> or <code>PUBLICATION_FAILED</code>.</p>
 <p> ⚙️ Each unique verification query requires its own vqPS. If your verification purpose or the requested claims change, submit a new vqPS.</p>
 
 {% endcapture %}
@@ -542,7 +546,7 @@ Save the `id` field as `VQPS_SUBMISSION_ID`.
 
 ## 8.2. Check Submission Status
 
-If the initial POST request timed out, or if you need to inspect an existing submission, retrieve its current status by ID.
+If the initial POST request timed out, if you set `waitForPublication` to `false`, or if you need to inspect an existing submission, retrieve its current status by ID. If you do not have the ID, look it up with [step 8.3](#83-list-all-vqps-submissions).
 
 ```sh
 # Parameter
@@ -593,7 +597,7 @@ The following variables are used in the commands and examples throughout this gu
 
 ## 9.1. API Credentials
 
-Obtained from the [self-service portal](https://selfservice.api.admin.ch/api-selfservice/apis) during [step 2.3.](#23-save-your-tokens).
+Obtained from the [self-service portal](https://selfservice.api.admin.ch/api-selfservice/apis) during [step 2.3](#23-save-your-tokens).
 
 | Variable | Description |
 |---|---|
@@ -617,21 +621,21 @@ All credentials are shown once in the self-service portal when you create an app
 | Variable | Description | Where to get it |
 |---|---|---|
 | `PARTNER_ID` | UUID identifying your business partner | Shown in the top-right corner of the [self-service portal](https://selfservice.api.admin.ch/api-selfservice/apis) |
-| `IDENTIFIER_REGISTRY_ENTRY_ID` | UUID of a specific DID space entry | The `id` field in the GET `/identifier/` response ([step 3.1.](#31-fetch-your-did-spaces)) |
-| `IDENTIFIER_REGISTRY_URL` | Public URL where your DID log is hosted | The `identifierRegistryUrl` field in the GET `/identifier/` response ([step 3.1.](#31-fetch-your-did-spaces)) |
+| `IDENTIFIER_REGISTRY_ENTRY_ID` | UUID of a specific DID space | The `id` field in the GET `/identifier/` response ([step 3.1](#31-fetch-your-did-spaces)) |
+| `IDENTIFIER_REGISTRY_URL` | Public URL where your DID log is hosted | The `identifierRegistryUrl` field in the GET `/identifier/` response ([step 3.1](#31-fetch-your-did-spaces)) |
 
 ## 9.3. DID Toolbox
 
-Generated by `didtoolbox create` in [step 3.2.](#32-generate-the-did-log). All key files are written to the `.didtoolbox/` directory in your working directory.
+Generated by `didtoolbox create` in [step 3.2](#32-generate-the-did-log). All key files are written to the `.didtoolbox/` directory in your working directory.
 
 | Variable | Description | Default location |
 |---|---|---|
 | `DID_LOG_PATH` | Path to your local DID log file | `did.jsonl` (stdout redirect from `didtoolbox create`) |
 | `SIGNING_KEY_PEM` | Ed25519 private key used to sign DID log entries | `.didtoolbox/id_ed25519` |
 | `VERIFYING_KEY_PEM` | Ed25519 public key corresponding to the signing key | `.didtoolbox/id_ed25519.pub` |
-| `ASSERT_KEY_NAME` | Name you assign to the assertion verification method | Chosen by you (e.g. `my-assert-key-01`) |
+| `ASSERT_KEY_NAME` | Name you assign to the assertion verification method | Chosen by you (e.g. `assert-key-01`) |
 | `ASSERT_PUBLIC_KEY_PEM` | Public key PEM file for the assertion method | `.didtoolbox/assert-key-01.pub` |
-| `AUTH_KEY_NAME` | Name you assign to the authentication verification method | Chosen by you (e.g. `my-auth-key-01`) |
+| `AUTH_KEY_NAME` | Name you assign to the authentication verification method | Chosen by you (e.g. `auth-key-01`) |
 | `AUTH_PUBLIC_KEY_PEM` | Public key PEM file for the authentication method | `.didtoolbox/auth-key-01.pub` |
 
 ## 9.4. Proof of Possession
@@ -640,12 +644,15 @@ Generated by `didtoolbox create` in [step 3.2.](#32-generate-the-did-log). All k
 |---|---|---|
 | `ID_OF_PUBLIC_KEY` | Full DID key ID used to sign the PoP (e.g. `did:webvh:...#assert-key-01`) | The `id` field of a verification method in your DID document |
 | `PRIVATE_KEY_PEM_FILE_PATH` | Private key corresponding to the chosen public key | In `.didtoolbox/` (e.g. `.didtoolbox/assert-key-01`) |
-| `NONCE` | Unique challenge string provided by the trust registry | Provided by the trust registry when initiating a trust submission |
+| `NONCE` | Unique challenge string provided by the Trust Registry | Provided by the Trust Registry when initiating a trust submission |
 | `POP_JWT` | Signed JWT produced by `didtoolbox create-pop` | Output of [step 5](#5-create-proof-of-possession-for-initial-did) |
+| `NEW_DID` | The additional DID to add to the Trust Registry | The `id` of the DID document in the DID log generated in [step 6.2](#62-generate-and-upload-the-did-log) |
+| `TRUST_ADD_SUBMISSION_ID` | UUID of the trust-add-dids submission | The `id` field in the POST `/trust-add-dids-submissions` response ([step 6.3](#63-create-the-trust-add-dids-submission)) |
+| `NONCE_2` | Challenge string signed by all DIDs in a trust-add-dids submission | The `nonce` field in the POST `/trust-add-dids-submissions` response ([step 6.3](#63-create-the-trust-add-dids-submission)) |
 
 ## 9.5. Verification Query Public Statement (vqPS)
 
 | Variable | Description | Where to get it |
 |---|---|---|
 | `VERIFIER_DID` | The DID of the verifier submitting the vqPS | Your registered DID from [step 3](#3-create-your-first-did) or [step 6](#6-adding-additional-dids) |
-| `VQPS_SUBMISSION_ID` | UUID of the created vqPS submission | The `id` field in the POST `/vqps-submissions` response ([step 8.1.](#81-submit-the-vqps)) |
+| `VQPS_SUBMISSION_ID` | UUID of the created vqPS submission | The `id` field in the POST `/vqps-submissions` response ([step 8.1](#81-submit-the-vqps)) |
